@@ -106,14 +106,18 @@ func _export_begin(features : PackedStringArray, is_debug : bool, path : String,
 		var cfg : ConfigFile = ConfigFile.new()
 		cfg.load("res://project.godot")
 		for autoload : String in (cfg.get_section_keys("autoload") if cfg.has_section("autoload") else []):
-			_autoloads[cfg.get_value("autoload", autoload).replace("*", "")] = autoload
-			if !_inject_autoload and cfg.get_value("autoload", autoload).begins_with("*") and cfg.get_value("autoload", autoload).ends_with(".gd"):
-				_inject_autoload = cfg.get_value("autoload", autoload).replace("*", "")
-				if _inject_autoload.begins_with("uid://"):
-					_inject_autoload = ResourceUID.uid_to_path(_inject_autoload)
-			_symbols.lock_symbol_name(autoload)
-		if !_inject_autoload:
-			push_warning("GDMaim - No valid autoload found! GDMaim will not be able to print the source map filename to the console on the exported build.")
+			var full_autoload_name: String = cfg.get_value("autoload", autoload)
+			if full_autoload_name.replace("*", "").begins_with("uid"):
+				var star: String = "*" if full_autoload_name.begins_with("*") else ""
+				full_autoload_name = star + ResourceUID.uid_to_path(full_autoload_name.replace("*", ""))
+				_autoloads[full_autoload_name.replace("*", "")] = autoload
+				if !_inject_autoload and full_autoload_name.begins_with("*") and full_autoload_name.ends_with(".gd"):
+					_inject_autoload = full_autoload_name.replace("*", "")
+					if _inject_autoload.begins_with("uid://"):
+						_inject_autoload = ResourceUID.uid_to_path(_inject_autoload)
+						_symbols.lock_symbol_name(autoload)
+						if !_inject_autoload:
+							push_warning("GDMaim - No valid autoload found! GDMaim will not be able to print the source map filename to the console on the exported build.")
 	
 	# Gather built-in variant and global symbols
 	var builtins : Script = preload("builtins.gd")
