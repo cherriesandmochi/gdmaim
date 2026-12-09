@@ -105,13 +105,24 @@ func _export_begin(features : PackedStringArray, is_debug : bool, path : String,
 	if settings.source_map_inject_name:
 		var cfg : ConfigFile = ConfigFile.new()
 		cfg.load("res://project.godot")
+		
 		for autoload : String in (cfg.get_section_keys("autoload") if cfg.has_section("autoload") else []):
-			_autoloads[cfg.get_value("autoload", autoload).replace("*", "")] = autoload
-			if !_inject_autoload and cfg.get_value("autoload", autoload).begins_with("*") and cfg.get_value("autoload", autoload).ends_with(".gd"):
-				_inject_autoload = cfg.get_value("autoload", autoload).replace("*", "")
-				if _inject_autoload.begins_with("uid://"):
-					_inject_autoload = ResourceUID.uid_to_path(_inject_autoload)
+			var full_autoload_name: Variant = cfg.get_value("autoload", autoload, "")
+			
+			if full_autoload_name is String:
+				full_autoload_name = full_autoload_name.replace("*", "")
+				
+				if full_autoload_name.begins_with("uid://"):
+					full_autoload_name = ResourceUID.uid_to_path(full_autoload_name)
+				
+				if !_inject_autoload and full_autoload_name.ends_with(".gd"):				
+					_inject_autoload = full_autoload_name
+				
+				_autoloads[full_autoload_name] = autoload	
+				
+			## Legacy: This part should be handle by another way, can be change in future version.
 			_symbols.lock_symbol_name(autoload)
+			
 		if !_inject_autoload:
 			push_warning("GDMaim - No valid autoload found! GDMaim will not be able to print the source map filename to the console on the exported build.")
 	
@@ -515,8 +526,13 @@ func _parse_script(path : String) -> void:
 			_Logger.write("Export log for '" + embedded_path + "'\n")
 			_Logger.write("---------- " + " Parsing script embedded " + embedded_path + " ----------")
 
-
-			obfuscator.parse(_source_code, _symbols, _symbols.create_global_symbol(_autoloads[embedded_path]) if _autoloads.has(embedded_path) else null)
+			var symbol : SymbolTable.Symbol = null
+			for sc_path : String in [embedded_path, path]:
+				if _autoloads.has(sc_path):
+					symbol = _symbols.create_global_symbol(_autoloads[sc_path])
+					break
+			
+			obfuscator.parse(_source_code, _symbols, symbol)
 			obfuscator.check_exclusion_source(path, _source_code)
 
 			_Logger.write("\nAbstract Syntax Tree\n" + obfuscator._ast.print_tree(-1))
