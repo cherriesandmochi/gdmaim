@@ -14,6 +14,8 @@ const PUNCTUATORS : String = "()[]{},;:."
 const IDENTIFIER_CHARACTERS : String = "1234567890_"
 
 static var _pregex : RegEx = null
+static var _assert_rgx : RegEx = null
+static var _deb_rgx : RegEx = null
 
 var line_count : int
 
@@ -29,11 +31,140 @@ var _stream_preprocessor : Dictionary = {}
 var _strip_static_typing : bool = false
 var _strip_static_typing_initialized : bool = false
 
-func read(source_code : String) -> void:
+func _sanitize(source_code : String) -> String:
 	# Godot accepts CRLF. Newlines are detected by looking for \n only, so a
 	# carriage return is reported as an invalid character and can glue the
 	# next statement onto the closing line of a multiline string.
 	source_code = source_code.replace("\r\n", "\n").replace("\r", "\n")
+	
+	if _Settings.current.strip_assert_statements:
+		if !_assert_rgx:
+			_assert_rgx = RegEx.create_from_string(r"\bassert[\s\t\n]*\(")
+		
+		var _match : RegExMatch = _assert_rgx.search(source_code)
+		
+		while _match:
+			var st : int = _match.get_start()
+			var idx : int = _match.get_end()
+			var q : bool = false
+			var sq : bool = false
+			var c : bool = false
+			
+			while idx < source_code.length():
+				var char : String = source_code[idx]
+				idx += 1
+					
+				if !q and !sq:
+					if char == "\n":
+						c = false
+						continue
+					elif char == "#":
+						c = true
+						continue
+					elif !c and char == ")":
+						break
+				
+				if !c:
+					if char == "\"":
+						q = !q
+					elif char == "'":
+						sq = !sq
+					
+					
+						
+			source_code = source_code.substr(0, st) + "pass" + source_code.substr(idx, -1)
+			_match = _assert_rgx.search(source_code, st + 4)
+		
+		
+	if _Settings.current.strip_debug_statements:
+		if !_deb_rgx:
+			_deb_rgx = RegEx.create_from_string(r"if[\s\t\n]+OS[\s\t\n]*.[\s\t\n]*is_debug_build[\s\t\n]*\([\s\t\n]*\)[\s\t\n]*\:")
+			
+		const repl : String = "if false:pass"
+		var _match : RegExMatch = _deb_rgx.search(source_code)
+		while _match != null:
+			var idx : int = _match.get_start(0) - 1
+			var tbs : PackedStringArray = []
+			var q : bool = false
+			var sq : bool = false
+			var c : bool = false
+			var bslash : bool = false
+			var subs : int = 0
+			
+			while idx > -1:
+				var char : String = source_code[idx]
+				if char in "\t ":
+					tbs.append(char)
+					idx -= 1
+					continue
+				else:
+					if idx > 2 and source_code[idx] == "l" and source_code[idx - 1] == "e":
+						idx -= 2
+						continue
+				break
+				
+			idx = _match.get_end(0) + 1
+			var str : int = 0
+			while idx < source_code.length():
+				var char : String = source_code[idx]
+				
+				if !q and !sq:
+					if char == "#":
+						c = true
+						idx += 1
+						continue
+				
+				if !c:
+					if char == "\"":
+						q = !q
+						idx += 1
+						continue
+					elif char == "'":
+						sq = !sq
+						idx += 1
+						continue
+					elif char == "(":
+						subs += 1
+						idx += 1
+						continue
+					elif char == ")":
+						subs -= 1
+						idx += 1
+						continue
+							
+				
+				if char == "\n":
+					c = false
+					
+					var equal : bool = false
+					var nidx : int = idx + 1
+					if tbs.size() != 0:
+						var tidx : int = 0
+						
+						equal = true
+						while tbs.size() > tidx and source_code.length() > nidx:
+							if source_code[nidx] != tbs[tidx]:
+								equal = false
+								break
+							nidx += 1
+							tidx += 1
+					
+					if equal and nidx < source_code.length() and (source_code[nidx] in "\n\t " or subs > 0):
+						idx = nidx
+						continue
+						
+					break
+					
+				idx += 1		
+				
+			source_code = source_code.substr(0, _match.get_start()) + repl + source_code.substr(idx, -1)
+			_match = _deb_rgx.search(source_code, _match.get_start() + repl.length())
+	
+	return source_code
+
+func read(source_code : String) -> void:
+	source_code = _sanitize(source_code)
+	
 	line_count = 1
 	_tokens.clear()
 	_idx = -1
