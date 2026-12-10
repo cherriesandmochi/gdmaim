@@ -158,9 +158,9 @@ func _load_source_map(path : String) -> void:
 		root.create_child().set_text(0, symbol + ": " + source_symbol_table[symbol])
 	symbols_tree_source.node_update()
 	
-	var export_symbols: Tree = symbols_tree_exported.get_tree_node()
-	export_symbols.clear()
-	root = export_symbols.create_item()
+	var tree_export: Tree = symbols_tree_export.get_tree_node()
+	tree_export.clear()
+	root = tree_export.create_item()
 	var export_symbol_table : Dictionary = _source_map.get("symbols", {}).get("export")
 	for symbol in export_symbol_table:
 		root.create_child().set_text(0, symbol + ": " + export_symbol_table[symbol])
