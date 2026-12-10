@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cbfvsaccw5rda"]
+
+[ext_resource type="Script" path="res://addons/gdmaim/ui/source_map_viewer/symbols_tree.gd" id="1_o0sm7"]
+
+[node name="SymbolsTree" type="VBoxContainer" unique_id=1721844937]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o0sm7")
+label_text = "Symbols"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1961259534]
+layout_mode = 2
+
+[node name="TextEditFilter" type="LineEdit" parent="HBoxContainer" unique_id=857678409]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+placeholder_text = "Filter"
+
+[node name="TimerUpdateFilter" type="Timer" parent="HBoxContainer/TextEditFilter" unique_id=1286095903]
+unique_name_in_owner = true
+wait_time = 0.5
+one_shot = true
+
+[node name="LabelHeader" type="Label" parent="HBoxContainer" unique_id=1413999100]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Symbols"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TreeSymbolsBase" type="Tree" parent="." unique_id=1128618832]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+hide_root = true
+
+[node name="TreeSymbolsFiltered" type="Tree" parent="." unique_id=746539670]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+hide_root = true
+
+[connection signal="text_changed" from="HBoxContainer/TextEditFilter" to="." method="_on_text_edit_filter_text_changed"]
+[connection signal="timeout" from="HBoxContainer/TextEditFilter/TimerUpdateFilter" to="." method="_on_timer_timeout"]
