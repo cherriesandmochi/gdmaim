@@ -24,8 +24,8 @@ var _tool : EditorPlugin
 @onready var source_code_search : Panel = %SourceCodeSearch
 @onready var exported_code : TextEdit = %ExportedCode
 @onready var exported_code_search : Panel = %ExportedCodeSearch
-@onready var source_symbols : Tree = %SourceSymbols
-@onready var export_symbols : Tree = %ExportSymbols
+@onready var symbols_tree_source: SymbolsTree = %SymbolsTreeSource
+@onready var symbols_tree_exported: SymbolsTree = %SymbolsTreeExported
 @onready var border : StyleBox = self["theme_override_styles/embedded_border"]
 @onready var border_unfocused : StyleBox = self["theme_override_styles/embedded_unfocused_border"]
 
@@ -150,17 +150,21 @@ func _load_source_map(path : String) -> void:
 	for child in root.get_children():
 		child.collapsed = false
 	
-	source_symbols.clear()
-	root = source_symbols.create_item()
+	var tree_source: Tree = symbols_tree_source.get_tree_node()
+	tree_source.clear()
+	root = tree_source.create_item()
 	var source_symbol_table : Dictionary = _source_map.get("symbols", {}).get("source")
 	for symbol in source_symbol_table:
 		root.create_child().set_text(0, symbol + ": " + source_symbol_table[symbol])
+	symbols_tree_source.node_update()
 	
-	export_symbols.clear()
-	root = export_symbols.create_item()
+	var tree_export: Tree = symbols_tree_export.get_tree_node()
+	tree_export.clear()
+	root = tree_export.create_item()
 	var export_symbol_table : Dictionary = _source_map.get("symbols", {}).get("export")
 	for symbol in export_symbol_table:
 		root.create_child().set_text(0, symbol + ": " + export_symbol_table[symbol])
+	symbols_tree_exported.node_update()
 
 
 func _load_script(path : String) -> void:
