@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://dqknu058384tm"]
+[gd_scene format=3 uid="uid://dqknu058384tm"]
 
 [ext_resource type="Script" path="res://addons/gdmaim/ui/source_map_viewer/source_map_viewer.gd" id="1_xfxdk"]
 [ext_resource type="PackedScene" uid="uid://crvfxjbaqfxn2" path="res://addons/gdmaim/ui/source_map_viewer/code_search.tscn" id="2_n0sd2"]
+[ext_resource type="PackedScene" uid="uid://cbfvsaccw5rda" path="res://addons/gdmaim/ui/source_map_viewer/symbols_tree.tscn" id="3_r33kt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6bkrx"]
 bg_color = Color(0.113725, 0.298039, 0.333333, 1)
@@ -133,7 +134,7 @@ color_regions = {
 "' '": Color(1, 0.929412, 0.631373, 1)
 }
 
-[node name="SourceMapViewer" type="Window"]
+[node name="SourceMapViewer" type="Window" unique_id=1151354315]
 handle_input_locally = false
 oversampling_override = 1.0
 title = "Source Map Viewer"
@@ -144,20 +145,20 @@ theme_override_styles/embedded_border = SubResource("StyleBoxFlat_6bkrx")
 theme_override_styles/embedded_unfocused_border = SubResource("StyleBoxFlat_p8io0")
 script = ExtResource("1_xfxdk")
 
-[node name="BG" type="Panel" parent="."]
+[node name="BG" type="Panel" parent="." unique_id=484113360]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=448177582]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 25.0
 grow_horizontal = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=1475727720]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -169,14 +170,14 @@ offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="OpenFile" type="Button" parent="Panel/HBoxContainer"]
+[node name="OpenFile" type="Button" parent="Panel/HBoxContainer" unique_id=1154287238]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_aq0q2")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_aq0q2")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_aq0q2")
 text = "Open"
 
-[node name="MenuButton" type="MenuButton" parent="Panel/HBoxContainer"]
+[node name="MenuButton" type="MenuButton" parent="Panel/HBoxContainer" unique_id=31180678]
 layout_mode = 2
 text = "Search"
 item_count = 2
@@ -185,7 +186,7 @@ popup/item_0/id = 0
 popup/item_1/text = "Search exported code...    (CTRL + F)"
 popup/item_1/id = 1
 
-[node name="CurrentFile" type="Label" parent="Panel"]
+[node name="CurrentFile" type="Label" parent="Panel" unique_id=1781599902]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -202,7 +203,7 @@ text = "GDMaim2024-01-26T16.20.00.gd.map"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSplitContainer" type="HSplitContainer" parent="."]
+[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=76545853]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -213,13 +214,14 @@ offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
+split_offsets = PackedInt32Array(200)
 split_offset = 200
 
-[node name="Control" type="Control" parent="HSplitContainer"]
+[node name="Control" type="Control" parent="HSplitContainer" unique_id=454662563]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 
-[node name="FileFilter" type="LineEdit" parent="HSplitContainer/Control"]
+[node name="FileFilter" type="LineEdit" parent="HSplitContainer/Control" unique_id=154767264]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -230,7 +232,7 @@ offset_bottom = 35.0
 grow_horizontal = 2
 placeholder_text = "Filter files"
 
-[node name="FileTree" type="Tree" parent="HSplitContainer/Control"]
+[node name="FileTree" type="Tree" parent="HSplitContainer/Control" unique_id=167049178]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 1
@@ -244,26 +246,29 @@ offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HSplitContainer" type="HSplitContainer" parent="HSplitContainer"]
+[node name="HSplitContainer" type="HSplitContainer" parent="HSplitContainer" unique_id=154251955]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+split_offsets = PackedInt32Array(1370)
 split_offset = 1370
 
-[node name="VSplitContainer" type="VSplitContainer" parent="HSplitContainer/HSplitContainer"]
+[node name="VSplitContainer" type="VSplitContainer" parent="HSplitContainer/HSplitContainer" unique_id=1377362171]
 layout_mode = 2
+split_offsets = PackedInt32Array(700)
 split_offset = 700
 
-[node name="Code" type="HSplitContainer" parent="HSplitContainer/HSplitContainer/VSplitContainer"]
+[node name="Code" type="HSplitContainer" parent="HSplitContainer/HSplitContainer/VSplitContainer" unique_id=1523733810]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
 theme_override_constants/separation = 0
+split_offsets = PackedInt32Array(680)
 split_offset = 680
 
-[node name="Source" type="Control" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code"]
+[node name="Source" type="Control" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code" unique_id=224564115]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 
-[node name="VSplitContainer" type="VSplitContainer" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Source"]
+[node name="VSplitContainer" type="VSplitContainer" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Source" unique_id=206051527]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -272,20 +277,20 @@ grow_horizontal = 2
 grow_vertical = 2
 dragger_visibility = 2
 
-[node name="Header" type="Label" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Source/VSplitContainer"]
+[node name="Header" type="Label" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Source/VSplitContainer" unique_id=143244621]
 layout_mode = 2
 text = "Source Code"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Source/VSplitContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Source/VSplitContainer" unique_id=939859885]
 layout_mode = 2
 
-[node name="Control" type="Control" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Source/VSplitContainer/VBoxContainer"]
+[node name="Control" type="Control" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Source/VSplitContainer/VBoxContainer" unique_id=705252869]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="SourceCode" type="CodeEdit" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Source/VSplitContainer/VBoxContainer/Control"]
+[node name="SourceCode" type="CodeEdit" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Source/VSplitContainer/VBoxContainer/Control" unique_id=638543664]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -341,17 +346,17 @@ line_folding = true
 gutters_draw_executing_lines = true
 gutters_draw_line_numbers = true
 
-[node name="SourceCodeSearch" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Source/VSplitContainer/VBoxContainer" node_paths=PackedStringArray("code_edit") instance=ExtResource("2_n0sd2")]
+[node name="SourceCodeSearch" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Source/VSplitContainer/VBoxContainer" unique_id=1946230828 node_paths=PackedStringArray("code_edit") instance=ExtResource("2_n0sd2")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 code_edit = NodePath("../Control/SourceCode")
 
-[node name="Exported" type="Control" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code"]
+[node name="Exported" type="Control" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code" unique_id=2130076272]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 
-[node name="VSplitContainer" type="VSplitContainer" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported"]
+[node name="VSplitContainer" type="VSplitContainer" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported" unique_id=2102876500]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -360,20 +365,20 @@ grow_horizontal = 2
 grow_vertical = 2
 dragger_visibility = 2
 
-[node name="Header" type="Label" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported/VSplitContainer"]
+[node name="Header" type="Label" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported/VSplitContainer" unique_id=1731305904]
 layout_mode = 2
 text = "Exported Code"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported/VSplitContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported/VSplitContainer" unique_id=2004431361]
 layout_mode = 2
 
-[node name="Control" type="Control" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported/VSplitContainer/VBoxContainer"]
+[node name="Control" type="Control" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported/VSplitContainer/VBoxContainer" unique_id=1035554110]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ExportedCode" type="CodeEdit" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported/VSplitContainer/VBoxContainer/Control"]
+[node name="ExportedCode" type="CodeEdit" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported/VSplitContainer/VBoxContainer/Control" unique_id=929797820]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -396,96 +401,61 @@ line_folding = true
 gutters_draw_executing_lines = true
 gutters_draw_line_numbers = true
 
-[node name="ExportedCodeSearch" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported/VSplitContainer/VBoxContainer" node_paths=PackedStringArray("code_edit") instance=ExtResource("2_n0sd2")]
+[node name="ExportedCodeSearch" parent="HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported/VSplitContainer/VBoxContainer" unique_id=758856399 node_paths=PackedStringArray("code_edit") instance=ExtResource("2_n0sd2")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 code_edit = NodePath("../Control/ExportedCode")
 
-[node name="BottomDock" type="TabContainer" parent="HSplitContainer/HSplitContainer/VSplitContainer"]
+[node name="BottomDock" type="TabContainer" parent="HSplitContainer/HSplitContainer/VSplitContainer" unique_id=1888493994]
 layout_mode = 2
 theme_override_constants/outline_size = 0
 current_tab = 0
 
-[node name="Console" type="TextEdit" parent="HSplitContainer/HSplitContainer/VSplitContainer/BottomDock"]
+[node name="Console" type="TextEdit" parent="HSplitContainer/HSplitContainer/VSplitContainer/BottomDock" unique_id=727109089]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 text = "werqwe"
 editable = false
 drag_and_drop_selection_enabled = false
-virtual_keyboard_enabled = false
 middle_mouse_paste_enabled = false
+virtual_keyboard_enabled = false
 metadata/_tab_index = 0
 
-[node name="Search Results" type="Tree" parent="HSplitContainer/HSplitContainer/VSplitContainer/BottomDock"]
+[node name="Search Results" type="Tree" parent="HSplitContainer/HSplitContainer/VSplitContainer/BottomDock" unique_id=1412133247]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Symbols" type="Control" parent="HSplitContainer/HSplitContainer"]
+[node name="Symbols" type="VBoxContainer" parent="HSplitContainer/HSplitContainer" unique_id=1387474635]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 
-[node name="SourceHeader" type="Label" parent="HSplitContainer/HSplitContainer/Symbols"]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-offset_bottom = 23.0
-grow_horizontal = 2
-text = "Source Symbols"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ExportHeader" type="Label" parent="HSplitContainer/HSplitContainer/Symbols"]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_bottom = 23.0
-grow_horizontal = 2
-text = "Exported Symbols"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SourceSymbols" type="Tree" parent="HSplitContainer/HSplitContainer/Symbols"]
+[node name="SymbolsTreeSource" parent="HSplitContainer/HSplitContainer/Symbols" unique_id=2085000190 instance=ExtResource("3_r33kt")]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = 30.0
-offset_bottom = -6.0
-grow_horizontal = 2
-grow_vertical = 2
-hide_root = true
+layout_mode = 2
+size_flags_vertical = 3
+label_text = "Source"
 
-[node name="ExportSymbols" type="Tree" parent="HSplitContainer/HSplitContainer/Symbols"]
+[node name="SymbolsTreeExported" parent="HSplitContainer/HSplitContainer/Symbols" unique_id=1721844937 instance=ExtResource("3_r33kt")]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 30.0
-offset_bottom = -6.0
-grow_horizontal = 2
-grow_vertical = 2
-hide_root = true
+layout_mode = 2
+size_flags_vertical = 3
+label_text = "Exported"
 
-[node name="LineEdit" type="LineEdit" parent="."]
+[node name="LineEdit" type="LineEdit" parent="." unique_id=498239126]
 visible = false
 offset_right = 67.0625
 offset_bottom = 31.0
 editable = false
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="." unique_id=921951987]
 visible = false
 offset_right = 8.0
 offset_bottom = 8.0
 
-[node name="FileDialog" type="FileDialog" parent="."]
+[node name="FileDialog" type="FileDialog" parent="." unique_id=120645156]
 title = "Open a File"
 initial_position = 2
 size = Vector2i(900, 600)
