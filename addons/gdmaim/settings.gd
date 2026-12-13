@@ -92,8 +92,6 @@ func initialize_settings(make_as_global_settings : bool = false, force_load_conf
 	if _initialized and !force_load_config:
 		return
 	
-	set_translation_domain("GDMaim")
-	
 	set_category("obfuscator", plugin.translate("Obfuscation"))
 	add_entry("obfuscation_enabled", "enabled", plugin.translate("Enable Obfuscation"), plugin.translate("If false, skip obfuscation entirely, but still allow post-processing to take place."))
 	add_entry("obfuscate_export_vars", "export_vars", plugin.translate("Obfuscate Export Vars"), plugin.translate("If true, obfuscate export variables.\nNote: Requires scenes and resources which modify custom export vars to be saved as '*.tscn' and '*.tres', respectively."))
