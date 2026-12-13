@@ -1,0 +1,373 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GDMaim\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
+
+msgid "View Source Maps"
+msgstr "预览混淆映射"
+
+msgid "Obfuscation"
+msgstr "混淆"
+
+msgid "Enable Obfuscation"
+msgstr "启用混淆"
+
+msgid ""
+"If false, skip obfuscation entirely, but still allow post-processing to take "
+"place."
+msgstr "如果禁用，则完全跳过混淆，但仍会进行后处理。"
+
+msgid "Obfuscate Export Vars"
+msgstr "混淆导出变量"
+
+msgid ""
+"If true, obfuscate export variables.\n"
+"Note: Requires scenes and resources which modify custom export vars to be "
+"saved as '*.tscn' and '*.tres', respectively."
+msgstr ""
+"如果启用，将混淆导出变量。\n"
+"注意：如果要保存修改过的自定义导出变量，需要将场景和资源分别存"
+"为“.tscn”和”.tres“。"
+
+msgid "Obfuscate Signals"
+msgstr "混淆信号"
+
+msgid "If true, obfuscate signals."
+msgstr "如果启用，将混淆信号。"
+
+msgid "Shuffle Top-Level Declarations"
+msgstr "打乱顶层声明"
+
+msgid ""
+"If true, shuffles all top-level declarations of variables, functions, "
+"signals, etc."
+msgstr "如果启用，将打乱顶层所有变量、函数、信号等的声明顺序。"
+
+msgid "Inline Constants"
+msgstr "内联常量"
+
+msgid ""
+"If true, replace constants with hardcoded values.\n"
+"Note: Only bool, int, float, Color, Vector(2/3/4)(i) and NodePath are "
+"supported."
+msgstr ""
+"如果启用，将替换常量为一个硬编码的值。\n"
+"注意：仅支持 bool、int、float、Color、Vector(2/3/4)(i) 和 NodePath。"
+
+msgid "Inline Enums"
+msgstr "内联枚举"
+
+msgid "If true, replace enums with hardcoded values."
+msgstr "如果启用，将枚举替换为硬编码值。"
+
+msgid "Preprocessor Prefix"
+msgstr "混淆前缀"
+
+msgid "Sets the prefix to use for preprocessor hints."
+msgstr "设置用于标记经过混淆处理的变量。"
+
+msgid "Post Processing"
+msgstr "后处理"
+
+msgid "Strip Comments"
+msgstr "移除注释"
+
+msgid "If true, remove all comments."
+msgstr "如果启用，将会移除所有注释。"
+
+msgid "Strip Empty Lines"
+msgstr "移除空白行"
+
+msgid "If true, remove all empty lines."
+msgstr "如果启用，将会移除所有空白行。"
+
+msgid "Strip Extraneous Spacing"
+msgstr "移除多余空格"
+
+msgid "If true, remove all irrelevant spaces and tabs."
+msgstr "如果启用，将会移除所有多余的空格和制表符。"
+
+msgid "Strip Editor Annotations"
+msgstr "移除编辑器注解"
+
+msgid "If true, remove all annotations used by the editor."
+msgstr "如果启用，将会移除所有用于编辑器的注解。"
+
+msgid "Strip Static Typing"
+msgstr "移除静态类型"
+
+msgid ""
+"If true, remove all static typing like [int, String, Objects, "
+"CustomObjects, ...] take in mind this can remove the performance benefit "
+"with the static typing practice."
+msgstr ""
+"如果启用，将会移除所有静态类型限制（例如 int、String、Objects、"
+"CustomObjects……），但可能会消除静态类型带来的性能优势。"
+
+msgid "Strip Sequential New Lines"
+msgstr "移除连续换行"
+
+msgid "Strip New Lines Whenever Possible On Sequential Syntax"
+msgstr "在连续语法中尽可能地移除换行"
+
+msgid "Initialize stripped typed variables"
+msgstr "自动初始化无类型变量"
+
+msgid ""
+"(This action is complement of: Strip Static Typing)\n"
+"If true, uninitalized typed variables that typed have been removed will be "
+"initialized; this will be useful for developers who frequently perform "
+"operations with these uninitialized typed variables, avoiding type "
+"definition errors."
+msgstr ""
+"（这个选项是“移除静态类型”的相反操作）\n"
+"如果启用，将会自动为有类型且未初始化的变量初始化为一个值。这对经常操作未初始"
+"化变量的开发者们很有用，因为可以避免类型定义错误。"
+
+msgid "Strip Lines Matching RegEx"
+msgstr "移除行时匹配正则表达式"
+
+msgid ""
+"If true, any lines matching the regular expression will be removed from the "
+"obfuscated code."
+msgstr "如果启用，任何匹配表达式的行都会从混淆代码中移除。"
+
+msgid "Enter Regular Expression"
+msgstr "输入正则表达式"
+
+msgid "Process Feature Filters"
+msgstr "处理特性筛选器"
+
+msgid "If true, export template feature tags may be used to filter code."
+msgstr "如果启用，导出模板中的特性将可能用于筛选代码。"
+
+msgid "Export Mode"
+msgstr "导出模式"
+
+msgid ""
+"Sets the exported script format.\n"
+"Text: easier debugging\n"
+"Binary: faster loading\n"
+"Compressed: smaller files"
+msgstr ""
+"设置导出代码的格式。\n"
+"文本：易于调试\n"
+"二进制：加载较快\n"
+"压缩：文件较小"
+
+msgid "Text"
+msgstr "文本"
+
+msgid "Binary"
+msgstr "二进制"
+
+msgid "Compressed"
+msgstr "压缩"
+
+msgid "Name Generator"
+msgstr "混淆名称生成器"
+
+msgid "Prefix"
+msgstr "前缀"
+
+msgid "Sets the prefix to use for all generated names."
+msgstr "设置所有生成的混淆名称的前缀。"
+
+msgid "Character List"
+msgstr "字符列表"
+
+msgid ""
+"A list of characters which the obfuscator will pick from, when generating "
+"names."
+msgstr "混淆器生成混淆名称时可使用的字符。"
+
+msgid "Target Name Length"
+msgstr "目标名称长度"
+
+msgid ""
+"Sets the name length, excluding prefix, which the obfuscator tries to target "
+"when generating names."
+msgstr ""
+"设置目标名称长度（不包括前缀），混淆器在生成混淆名称时会尝试使用该长度。"
+
+msgid "Seed"
+msgstr "种子"
+
+msgid ""
+"Sets the seed to use to generate names. A seed will always generate the same "
+"name for a given symbol.\n"
+"Note: 'Use Dynamic Seed' overrides this setting."
+msgstr ""
+"设置用于生成随机名称的种子。同一个种子会为同一个符号生成一样的名字。\n"
+"注意：勾选“使用动态种子”将会覆盖此设置。"
+
+msgid "Use Dynamic Seed"
+msgstr "使用动态种子"
+
+msgid ""
+"If true, generate an unique seed on every export.\n"
+"Note: Overrides 'Seed'.\n"
+"Not recommended as it might negatively affect delta updates."
+msgstr ""
+"如果启用，将会为每个导出单独生成一个种子。\n"
+"注意：这个选项将覆盖“种子”。\n"
+"并不推荐，这可能影响增量更新。"
+
+msgid "Source Mapping"
+msgstr "源映射"
+
+msgid "Output Path"
+msgstr "导出路径"
+
+msgid "Source maps will get saved to this path upon export."
+msgstr "源映射将会在导出时存于此路径。"
+
+msgid "Max Files"
+msgstr "最大文件数"
+
+msgid "Sets the maximum amount of source map files allowed."
+msgstr "设置源映射文件的最大数量。"
+
+msgid "Compress"
+msgstr "压缩"
+
+msgid "If true, source maps will be compressed upon export."
+msgstr "如果启用，将会在导出时压缩源映射。"
+
+msgid "Inject Name"
+msgstr "打印源映射名称"
+
+msgid ""
+"If true, upon export, injects a print statement of the associated source "
+"map's filename into the first enabled autoload. This does not affect your "
+"source code. Makes selecting the right source map very easy, when a player/"
+"user reports an error and shares their logfile."
+msgstr ""
+"如果启用，则在导出时会在第一个启用的自动加载中打印对应的源映射文件名。这不会"
+"影响你的源代码，但当玩家/用户报告错误并分享其日志文件时，你能更容易地选择正确"
+"的源映射。"
+
+msgid "Exclusion"
+msgstr "排除"
+
+msgid "Path"
+msgstr "路径"
+
+msgid ""
+"Select files or folders to be excluded from obfuscation; excluded scripts "
+"will maintain compatibility with the other obfuscated scripts."
+msgstr "不进行混淆的文件/文件夹。被排除的脚本仍兼容其它已混淆的脚本。"
+
+msgid "Paths separated by ;"
+msgstr "路径以“;”分割"
+
+msgid ""
+"Paths must be separated by ';'\n"
+"\n"
+"Example:\n"
+"path/to/my_file_1;path/to/my_file_2;path/to;my_folder"
+msgstr ""
+"路径应以”;“分割\n"
+"\n"
+"例如：\n"
+"path/to/my_file_1;path/to/my_file_2;path/to;my_folder"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Start to search files/folders"
+msgstr "开始搜索文件/文件夹"
+
+msgid "Exclude Resources"
+msgstr "排除资源"
+
+msgid ""
+"If true, resources like PackedScenes will be ignored during scanning.\n"
+"This is useful if you typically have a lot of embedded resources in your "
+"resources and causing problems such as freezing.\n"
+"\n"
+"(WARNING) This could cause errors if you reference scripts within your "
+"packaged scenes, such as signals or exported variables. (Source of embedded "
+"scripts are the exception)\n"
+"\n"
+"Remember that this can be solved by following the best practices recommended "
+"in the official repository."
+msgstr ""
+"如果启用，资源（例如 PackedScenes）将会在扫描过程中被忽略。\n"
+"如果你的资源中通常包含大量内嵌资源，并且导致了诸如卡顿之类的问题，这会很有"
+"用。\n"
+"(警告) 如果你在打包的场景中引用脚本中的内容（例如信号或导出变量），这可能会导"
+"致错误。（嵌入式脚本的源代码除外）\n"
+"请记住，这可以通过遵循官方仓库推荐的最佳实践来解决。"
+
+msgid "Custom Tokens File"
+msgstr "自定义Tokens文件"
+
+msgid ""
+"If true, any token defined by you in\n"
+"'{0}'\n"
+"will be ignored"
+msgstr ""
+"如果启用，任何你在\n"
+"'{0}'\n"
+"定义的token都将会被忽略"
+
+msgid "Custom Tokens as regex"
+msgstr "将自定义Tokens作为正则表达式"
+
+msgid ""
+"If true, any token defined by you in\n"
+"'{0}'\n"
+"will be read as regex setence.\n"
+"\n"
+"Require 'Custom Tokens File' Enabled"
+msgstr ""
+"如果启用，你在\n"
+"'{0}'\n"
+"中定义的任何token都会被视为正则表达式。\n"
+"\n"
+"需要”自定义Tokens文件“启用"
+
+msgid "Source Map Viewer"
+msgstr "混淆映射预览"
+
+msgid "Source Code"
+msgstr "源代码"
+
+msgid "Exported Code"
+msgstr "导出代码"
+
+msgid "Source Symbols"
+msgstr "源符号"
+
+msgid "Exported Symbols"
+msgstr "导出符号"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Search source code...    (CTRL + F)"
+msgstr "搜索源代码……    (CTRL + F)"
+
+msgid "Search exported code...    (CTRL + F)"
+msgstr "搜索导出代码……    (CTRL + F)"
+
+msgid "Filter files"
+msgstr "筛选文件"
+
+msgid "Console"
+msgstr "控制台"
+
+msgid "Search Results"
+msgstr "搜索结果"
