@@ -49,6 +49,7 @@ func _sanitize(source_code : String) -> String:
 			var q : bool = false
 			var sq : bool = false
 			var c : bool = false
+			var sb : int = 1
 			
 			while idx < source_code.length():
 				var char : String = source_code[idx]
@@ -61,8 +62,13 @@ func _sanitize(source_code : String) -> String:
 					elif char == "#":
 						c = true
 						continue
-					elif !c and char == ")":
-						break
+					elif !c:
+						if char == "(":
+							sb += 1
+						elif char == ")":
+							sb -= 1
+							if sb < 1:
+								break
 				
 				if !c:
 					if char == "\"":
@@ -78,7 +84,7 @@ func _sanitize(source_code : String) -> String:
 		
 	if _Settings.current.strip_debug_statements:
 		if !_deb_rgx:
-			_deb_rgx = RegEx.create_from_string(r"if[\s\t\n]+OS[\s\t\n]*.[\s\t\n]*is_debug_build[\s\t\n]*\([\s\t\n]*\)[\s\t\n]*\:")
+			_deb_rgx = RegEx.create_from_string(r"if[\\\s\t\n\(]+OS[\\\s\t\n]*.[\\\s\t\n]*is_debug_build[\\\s\t\n]*\([\\\s\t\n]*\)[\\\s\t\n\)]*\:")
 			
 		const repl : String = "if false:pass"
 		var _match : RegExMatch = _deb_rgx.search(source_code)
