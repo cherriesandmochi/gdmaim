@@ -1,15 +1,23 @@
 @tool
 extends "setting.gd"
 
+
 var files : String:
 	get = _get_files,
 	set = _set_files
+var plugin := preload("../../plugin.gd")
 
 signal text_changed(txt : String)
 
 @onready var line_edit: LineEdit = $LineEdit
 @onready var button: Button = $Button
 @onready var file_dialog: FileDialog = $FileDialog
+
+
+func _enter_tree() -> void:
+	$LineEdit.placeholder_text = plugin.translate("Paths separated by ;")
+	$LineEdit.tooltip_text = plugin.translate("Paths must be separated by ';'\n\nExample:\npath/to/my_file_1;path/to/my_file_2;path/to;my_folder")
+	$Button.text = plugin.translate("Add")
 
 func _get_files() -> String:
 	if !line_edit:

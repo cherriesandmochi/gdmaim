@@ -1,0 +1,350 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GDMaim\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+
+
+msgid "View Source Maps"
+msgstr ""
+
+
+msgid "Obfuscation"
+msgstr ""
+
+
+msgid "Enable Obfuscation"
+msgstr ""
+
+
+msgid "If false, skip obfuscation entirely, but still allow post-processing to take place."
+msgstr ""
+
+
+msgid "Obfuscate Export Vars"
+msgstr ""
+
+
+msgid "If true, obfuscate export variables.\nNote: Requires scenes and resources which modify custom export vars to be saved as '*.tscn' and '*.tres', respectively."
+msgstr ""
+
+
+msgid "Obfuscate Signals"
+msgstr ""
+
+
+msgid "If true, obfuscate signals."
+msgstr ""
+
+
+msgid "Shuffle Top-Level Declarations"
+msgstr ""
+
+
+msgid "If true, shuffles all top-level declarations of variables, functions, signals, etc."
+msgstr ""
+
+
+msgid "Inline Constants"
+msgstr ""
+
+
+msgid "If true, replace constants with hardcoded values.\nNote: Only bool, int, float, Color, Vector(2/3/4)(i) and NodePath are supported."
+msgstr ""
+
+
+msgid "Inline Enums"
+msgstr ""
+
+
+msgid "If true, replace enums with hardcoded values."
+msgstr ""
+
+
+msgid "Preprocessor Prefix"
+msgstr ""
+
+
+msgid "Sets the prefix to use for preprocessor hints."
+msgstr ""
+
+
+msgid "Post Processing"
+msgstr ""
+
+
+msgid "Strip Comments"
+msgstr ""
+
+
+msgid "If true, remove all comments."
+msgstr ""
+
+
+msgid "Strip Empty Lines"
+msgstr ""
+
+
+msgid "If true, remove all empty lines."
+msgstr ""
+
+
+msgid "Strip Extraneous Spacing"
+msgstr ""
+
+
+msgid "If true, remove all irrelevant spaces and tabs."
+msgstr ""
+
+
+msgid "Strip Editor Annotations"
+msgstr ""
+
+
+msgid "If true, remove all annotations used by the editor."
+msgstr ""
+
+
+msgid "Strip Static Typing"
+msgstr ""
+
+
+msgid "If true, remove all static typing like [int, String, Objects, CustomObjects, ...] take in mind this can remove the performance benefit with the static typing practice."
+msgstr ""
+
+
+msgid "Strip Sequential New Lines"
+msgstr ""
+
+
+msgid "Strip New Lines Whenever Possible On Sequential Syntax"
+msgstr ""
+
+
+msgid "Initialize stripped typed variables"
+msgstr ""
+
+
+msgid "(This action is complement of: Strip Static Typing)\nIf true, uninitalized typed variables that typed have been removed will be initialized; this will be useful for developers who frequently perform operations with these uninitialized typed variables, avoiding type definition errors."
+msgstr ""
+
+
+msgid "Strip Lines Matching RegEx"
+msgstr ""
+
+
+msgid "If true, any lines matching the regular expression will be removed from the obfuscated code."
+msgstr ""
+
+
+msgid "Enter Regular Expression"
+msgstr ""
+
+
+msgid "Process Feature Filters"
+msgstr ""
+
+
+msgid "If true, export template feature tags may be used to filter code."
+msgstr ""
+
+
+msgid "Export Mode"
+msgstr ""
+
+
+msgid "Sets the exported script format.\nText: easier debugging\nBinary: faster loading\nCompressed: smaller files"
+msgstr ""
+
+
+msgid "Text"
+msgstr ""
+
+
+msgid "Binary"
+msgstr ""
+
+
+msgid "Compressed"
+msgstr ""
+
+
+msgid "Name Generator"
+msgstr ""
+
+
+msgid "Prefix"
+msgstr ""
+
+
+msgid "Sets the prefix to use for all generated names."
+msgstr ""
+
+
+msgid "Character List"
+msgstr ""
+
+
+msgid "A list of characters which the obfuscator will pick from, when generating names."
+msgstr ""
+
+
+msgid "Target Name Length"
+msgstr ""
+
+
+msgid "Sets the name length, excluding prefix, which the obfuscator tries to target when generating names."
+msgstr ""
+
+
+msgid "Seed"
+msgstr ""
+
+
+msgid "Sets the seed to use to generate names. A seed will always generate the same name for a given symbol.\nNote: 'Use Dynamic Seed' overrides this setting."
+msgstr ""
+
+
+msgid "Use Dynamic Seed"
+msgstr ""
+
+
+msgid "If true, generate an unique seed on every export.\nNote: Overrides 'Seed'.\nNot recommended as it might negatively affect delta updates."
+msgstr ""
+
+
+msgid "Source Mapping"
+msgstr ""
+
+
+msgid "Output Path"
+msgstr ""
+
+
+msgid "Source maps will get saved to this path upon export."
+msgstr ""
+
+
+msgid "Max Files"
+msgstr ""
+
+
+msgid "Sets the maximum amount of source map files allowed."
+msgstr ""
+
+
+msgid "Compress"
+msgstr ""
+
+
+msgid "If true, source maps will be compressed upon export."
+msgstr ""
+
+
+msgid "Inject Name"
+msgstr ""
+
+
+msgid "If true, upon export, injects a print statement of the associated source map's filename into the first enabled autoload. This does not affect your source code. Makes selecting the right source map very easy, when a player/user reports an error and shares their logfile."
+msgstr ""
+
+
+msgid "Exclusion"
+msgstr ""
+
+
+msgid "Path"
+msgstr ""
+
+
+msgid "Select files or folders to be excluded from obfuscation; excluded scripts will maintain compatibility with the other obfuscated scripts."
+msgstr ""
+
+
+msgid "Paths separated by ;"
+msgstr ""
+
+
+msgid "Paths must be separated by ';'\n\nExample:\npath/to/my_file_1;path/to/my_file_2;path/to;my_folder"
+msgstr ""
+
+
+msgid "Add"
+msgstr ""
+
+
+msgid "Start to search files/folders"
+msgstr ""
+
+
+msgid "Exclude Resources"
+msgstr ""
+
+
+msgid "If true, resources like PackedScenes will be ignored during scanning.\nThis is useful if you typically have a lot of embedded resources in your resources and causing problems such as freezing.\n\n(WARNING) This could cause errors if you reference scripts within your packaged scenes, such as signals or exported variables. (Source of embedded scripts are the exception)\n\nRemember that this can be solved by following the best practices recommended in the official repository."
+msgstr ""
+
+
+msgid "Custom Tokens File"
+msgstr ""
+
+
+msgid "If true, any token defined by you in\n'{0}'\nwill be ignored"
+msgstr ""
+
+
+msgid "Custom Tokens as regex"
+msgstr ""
+
+
+msgid "If true, any token defined by you in\n'{0}'\nwill be read as regex setence.\n\nRequire 'Custom Tokens File' Enabled"
+msgstr ""
+
+
+msgid "Source Map Viewer"
+msgstr ""
+
+
+msgid "Source Code"
+msgstr ""
+
+
+msgid "Exported Code"
+msgstr ""
+
+
+msgid "Source Symbols"
+msgstr ""
+
+
+msgid "Exported Symbols"
+msgstr ""
+
+
+msgid "Open"
+msgstr ""
+
+
+msgid "Search"
+msgstr ""
+
+
+msgid "Search source code...    (CTRL + F)"
+msgstr ""
+
+
+msgid "Search exported code...    (CTRL + F)"
+msgstr ""
+
+
+msgid "Filter files"
+msgstr ""
+
+
+msgid "Console"
+msgstr ""
+
+
+msgid "Search Results"
+msgstr ""

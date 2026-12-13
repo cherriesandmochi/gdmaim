@@ -16,6 +16,7 @@ var _prev_preprocessor_hint : String
 var _prev_theme : Theme
 
 var _tool : EditorPlugin
+var _plugin = preload("../../plugin.gd")
 
 @onready var current_file : Label = $Panel/CurrentFile
 @onready var console : TextEdit = %Console
@@ -64,6 +65,20 @@ func _ready() -> void:
 	popup.set_item_text(0, "Search source code...    (%s)" % shortcut_text)
 	popup.set_item_text(1, "Search exported code...    (%s)" % shortcut_text)
 	popup.index_pressed.connect(_on_search_option_selected)
+	
+	
+	self.title = _plugin.translate("Source Map Viewer")
+	$Panel/HBoxContainer/OpenFile.text = _plugin.translate("Open")
+	$Panel/HBoxContainer/MenuButton.text = _plugin.translate("Search")
+	$Panel/HBoxContainer/MenuButton.get_popup().set_item_text(0, _plugin.translate("Search source code...    (CTRL + F)"))
+	$Panel/HBoxContainer/MenuButton.get_popup().set_item_text(1, _plugin.translate("Search exported code...    (CTRL + F)"))
+	$HSplitContainer/Control/FileFilter.placeholder_text = _plugin.translate("Filter files")
+	$HSplitContainer/HSplitContainer/VSplitContainer/Code/Source/VSplitContainer/Header.text = _plugin.translate("Source Code")
+	$HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported/VSplitContainer/Header.text = _plugin.translate("Exported Code")
+	$HSplitContainer/HSplitContainer/VSplitContainer/BottomDock.set_tab_title(0,_plugin.translate("Console"))
+	$HSplitContainer/HSplitContainer/VSplitContainer/BottomDock.set_tab_title(1,_plugin.translate("Search Results"))
+	$HSplitContainer/HSplitContainer/Symbols/SourceHeader.text = _plugin.translate("Source Symbols")
+	$HSplitContainer/HSplitContainer/Symbols/ExportHeader.text = _plugin.translate("Exported Symbols")
 
 
 func _process(delta: float) -> void:
