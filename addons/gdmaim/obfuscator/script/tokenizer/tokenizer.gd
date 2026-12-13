@@ -39,7 +39,7 @@ func _sanitize(source_code : String) -> String:
 	
 	if _Settings.current.strip_assert_statements:
 		if !_assert_rgx:
-			_assert_rgx = RegEx.create_from_string(r"\bassert[\s\t\n]*\(")
+			_assert_rgx = RegEx.create_from_string(r"\bassert[\\\s\t\n]*\(")
 		
 		var _match : RegExMatch = _assert_rgx.search(source_code)
 		
