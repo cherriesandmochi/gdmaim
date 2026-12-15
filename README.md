@@ -95,6 +95,28 @@ To configure this plugin, open the GDMaim dock on the bottom left, right next to
 
 `Initialize Stripped Typed Variables`: Complement of Strip Static Typing Action, this add a initialized value.
 
+`Strip Assert Statement`:  Allow strip assert sentences (Assert is used in editor/debug mode only)
+```js
+// Example of a statements that this feature will be strip.
+assert(player_exist == true, "Error, player not created yet!")
+
+assert(is_inside_tree(), "Node must be in the scene tree")
+
+assert(is_on_floor() and jump_buffer_timer > 0.0 and not is_stunned, "Jump condition triggered in invalid state")
+```
+`Stript Debug Statement`: Allow strip debug sentences
+```js
+// Example of a statements that this feature will be strip.
+// if OS.is_debug_build():
+// 	[SENTENCES]
+
+if OS.is_debug_build(): print("Debug active")
+
+if OS.is_debug_build(): print('User: %s' % username)
+
+if OS.is_debug_build():
+	health = 999
+```
 ### Post Processing
 
 `Strip Comments`: If enabled, remove all comments.
