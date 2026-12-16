@@ -5,6 +5,8 @@ extends EditorPlugin
 const GodotFiles := preload("godot_files.gd")
 const _Settings := preload("settings.gd")
 
+var plugin_path : String = get_script().resource_path.get_base_dir()
+static var translation_domain : TranslationDomain = TranslationDomain.new()
 var settings : _Settings
 var script_processor : EditorExportPlugin
 var dock : Control
@@ -14,6 +16,22 @@ var _cfg_hash : String = ""
 
 func get_settings() -> _Settings:
 	return settings
+
+
+func _init() -> void:
+	# Add translations
+	var l10n_dir_path : String = plugin_path.path_join("ui/l10n/")
+	for language_file in ResourceLoader.list_directory(l10n_dir_path):
+		if !language_file.ends_with(".translation"):
+			continue
+		
+		var translation := load(l10n_dir_path + language_file) as Translation
+		
+		if translation == null:
+			continue
+			
+		translation_domain.add_translation(translation)
+
 
 # Called when entering scene tree
 func _enter_tree() -> void:
@@ -161,3 +179,7 @@ func _export_init() -> bool:
 			config.save(path)
 	config = null
 	return dirty
+
+
+static func translate(message:StringName, context: StringName = &"") -> StringName:
+	return translation_domain.translate(message, context)

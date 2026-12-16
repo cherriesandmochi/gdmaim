@@ -7,6 +7,7 @@ signal source_map_viewer_requested()
 const _Settings := preload("../../settings.gd")
 
 var settings : _Settings
+var plugin := preload("../../plugin.gd")
 
 var _settings_nodes : Array[Node]
 var _write_queued : bool = false
@@ -83,6 +84,8 @@ func _ready() -> void:
 							lineedit.set_anchors_preset(Control.PRESET_HCENTER_WIDE)
 							lineedit.placeholder_text = entry.tooltip
 						register_setting(lineedit)
+	
+	$ScrollContainer/VBoxContainer/ViewSourceMap.text = plugin.translate("View Source Maps")
 
 
 # Registers a new settings entry
