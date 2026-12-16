@@ -21,8 +21,11 @@ func get_settings() -> _Settings:
 func _init() -> void:
 	# Add translations
 	var l10n_dir_path : String = plugin_path.path_join("ui/l10n/")
-	for language in ResourceLoader.list_directory(l10n_dir_path):
-		var translation := load(l10n_dir_path + language) as Translation
+	for language_file in ResourceLoader.list_directory(l10n_dir_path):
+		if !language_file.ends_with(".translation"):
+			continue
+		
+		var translation := load(l10n_dir_path + language_file) as Translation
 		
 		if translation == null:
 			continue
