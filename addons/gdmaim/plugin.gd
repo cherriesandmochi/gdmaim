@@ -17,14 +17,29 @@ var _cfg_hash : String = ""
 func get_settings() -> _Settings:
 	return settings
 
+func _is_current_language(editor_lang : String, file_lang : String) -> bool:
+	# Compare with editor aviable settings.
+	if file_lang.begins_with("zh_"):
+		if file_lang == "zh_cn" or file_lang == "zh_sg":
+			return editor_lang == "zh_hans" or editor_lang == file_lang
+		elif editor_lang == "zh_hant":
+			return true
+				
+	return editor_lang == file_lang
 
 func _init() -> void:
+	var editor_lang : String = EditorInterface.get_editor_language().to_lower()
+	
 	# Add translations
 	var l10n_dir_path : String = plugin_path.path_join("ui/l10n/")
 	for language_file in ResourceLoader.list_directory(l10n_dir_path):
 		if !language_file.ends_with(".translation"):
 			continue
-		
+			
+		var file_lang : String = language_file.get_slice(".", 1).to_lower()
+		if !_is_current_language(editor_lang, file_lang):
+			continue
+			
 		var translation := load(l10n_dir_path + language_file) as Translation
 		
 		if translation == null:
@@ -90,6 +105,9 @@ func _exit_tree() -> void:
 		for _settings in Engine.get_main_loop().get_nodes_in_group(&"GDShedor"):
 			_settings.call(&"disable_export_check", false)
 
+	if is_instance_valid(translation_domain):
+		translation_domain.clear()
+		TranslationServer.remove_domain("addons/gdmaim")
 
 # Opens the source map viewer
 func _open_source_map_viewer() -> void:
