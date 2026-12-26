@@ -5,7 +5,6 @@ extends "setting.gd"
 var files : String:
 	get = _get_files,
 	set = _set_files
-var plugin := preload("../../plugin.gd")
 
 signal text_changed(txt : String)
 
@@ -15,9 +14,11 @@ signal text_changed(txt : String)
 
 
 func _enter_tree() -> void:
-	$LineEdit.placeholder_text = plugin.translate("Paths separated by ;")
-	$LineEdit.tooltip_text = plugin.translate("Paths must be separated by ';'\n\nExample:\npath/to/my_file_1;path/to/my_file_2;path/to;my_folder")
-	$Button.text = plugin.translate("Add")
+	set_translation_domain("addons/gdmaim")
+	
+	$LineEdit.placeholder_text = tr("Paths separated by ;")
+	$LineEdit.tooltip_text = tr("Paths must be separated by ';'\n\nExample:\npath/to/my_file_1;path/to/my_file_2;path/to;my_folder")
+	$Button.text = tr("Add")
 
 func _get_files() -> String:
 	if !line_edit:
@@ -63,7 +64,7 @@ func _on_selection(value : Variant) -> void:
 	elif value is PackedStringArray:
 		set_files(";".join(value))
 	else:
-		printerr("Error, not valid value type!")
+		printerr(tr("Error, not valid value type!"))
 	
 	if size != line_edit.text.length():
 		line_edit.caret_column = line_edit.text.length()
@@ -72,7 +73,7 @@ func _on_selection(value : Variant) -> void:
 
 func _ready() -> void:
 	if !line_edit or !button:
-		printerr("Error, can`t find main node/s!")
+		printerr(tr("Error, can`t find main node/s!"))
 		return
 	
 	button.pressed.connect(_open_dialog)

@@ -7,7 +7,6 @@ signal source_map_viewer_requested()
 const _Settings := preload("../../settings.gd")
 
 var settings : _Settings
-var plugin := preload("../../plugin.gd")
 
 var _settings_nodes : Array[Node]
 var _write_queued : bool = false
@@ -85,7 +84,9 @@ func _ready() -> void:
 							lineedit.placeholder_text = entry.tooltip
 						register_setting(lineedit)
 	
-	$ScrollContainer/VBoxContainer/ViewSourceMap.text = plugin.translate("View Source Maps")
+	set_translation_domain("addons/gdmaim")
+	
+	$ScrollContainer/VBoxContainer/ViewSourceMap.text = tr("View Source Maps")
 
 
 # Registers a new settings entry

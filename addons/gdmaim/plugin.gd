@@ -6,7 +6,7 @@ const GodotFiles := preload("godot_files.gd")
 const _Settings := preload("settings.gd")
 
 var plugin_path : String = get_script().resource_path.get_base_dir()
-static var translation_domain : TranslationDomain = TranslationDomain.new()
+var translation_domain := TranslationServer.get_or_add_domain("addons/gdmaim")
 var settings : _Settings
 var script_processor : EditorExportPlugin
 var dock : Control
@@ -179,7 +179,3 @@ func _export_init() -> bool:
 			config.save(path)
 	config = null
 	return dirty
-
-
-static func translate(message:StringName, context: StringName = &"") -> StringName:
-	return translation_domain.translate(message, context)

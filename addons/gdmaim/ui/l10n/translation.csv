@@ -1,4 +1,5 @@
 keys,en,zh-CN
+"On","On","启用"
 "View Source Maps","View Source Maps","预览混淆映射"
 "Obfuscation","Obfuscation","混淆"
 "Enable Obfuscation","Enable Obfuscation","启用混淆"
@@ -159,9 +160,47 @@ Require 'Custom Tokens File' Enabled","如果启用，你在
 "Source Symbols","Source Symbols","源符号"
 "Exported Symbols","Exported Symbols","导出符号"
 "Open","Open","打开"
+"Open a File","Open a File","打开文件"
 "Search","Search","搜索"
 "Search source code...    (CTRL + F)","Search source code...    (CTRL + F)","搜索源代码……    (CTRL + F)"
 "Search exported code...    (CTRL + F)","Search exported code...    (CTRL + F)","搜索导出代码……    (CTRL + F)"
+"Match Case","Match Case","匹配大小写"
+"Whole Words","Whole Words","全字匹配"
+"No match","No match","无匹配"
 "Filter files","Filter files","筛选文件"
 "Console","Console","控制台"
 "Search Results","Search Results","搜索结果"
+"%d of %d matches","%d of %d matches","第 %d/%d 项匹配"
+"GDMaim - Backup found!","GDMaim - Backup found!","GDMaim - 找到备份！"
+"A backup for godot configuration files has been found.
+This usually means, that the editor crashed or otherwise exited before finishing export.
+Do you want to restore the backup now?","A backup for godot configuration files has been found.
+This usually means, that the editor crashed or otherwise exited before finishing export.
+Do you want to restore the backup now?","已找到 Godot 配置文件的备份。
+这通常意味着编辑器在导出完成之前崩溃或以其他方式退出。
+你想现在恢复备份吗？"
+"Restore","Restore","恢复"
+"Close editor","Close editor","关闭编辑器"
+"GDMaim: The project setting 'editor/export/convert_text_resources_to_binary' is enabled, but will be ignored during export.","GDMaim: The project setting 'editor/export/convert_text_resources_to_binary' is enabled, but will be ignored during export.","GDMaim: 项目设置 'editor/export/convert_text_resources_to_binary' 已启用，但在导出时将被忽略。"
+"GDMaim - The ID generation seed is still set to the default value of 0. Please choose another one.","GDMaim - The ID generation seed is still set to the default value of 0. Please choose another one.","GDMaim - 混淆名称生成器的种子为默认值 0。请使用其他的种子。",
+"GDMaim - No valid autoload found! GDMaim will not be able to print the source map filename to the console on the exported build.","GDMaim - No valid autoload found! GDMaim will not be able to print the source map filename to the console on the exported build.","GDMaim - 未找到有效自动加载！GDMaim 将无法在导出构建中将打印源映射名称到控制台。"
+"GDMaim - Failed to write source map to '%s'!","GDMaim - Failed to write source map to '%s'!","GDMaim - 无法将源映射写入 '%s'！"
+"Not settings defined!\nObfuscation not executed for [{0}]","Not settings defined!\nObfuscation not executed for [{0}]","未定义设置！\n未执行 [{0}] 的混淆"
+"GDMaim - No scripts have been exported! Please set the export mode of scripts to 'Text' in the current export template.","GDMaim - No scripts have been exported! Please set the export mode of scripts to 'Text' in the current export template.","GDMaim - 没有导出的脚本！请在当前导出模板中将脚本的导出模式设置为“文本”。"
+"GDMaim - Failed to open source map '%s'!","GDMaim - Failed to open source map '%s'!","GDMaim - 无法打开源映射 '%s'！"
+"GDMaim - Invalid source map '%s'!","GDMaim - Invalid source map '%s'!","GDMaim - 无效的源映射 '%s'！"
+"An invalid regex sentence of {0} in custom token file","An invalid regex sentence of {0} in custom token file","自定义 Token 文件中存在无效的正则表达式：{0}"
+"GDMaim - Exporting scripts as plain text.","GDMaim - Exporting scripts as plain text.","GDMaim - 正在将脚本导出为文本"
+"GDMaim - Exporting scripts as binary tokens.","GDMaim - Exporting scripts as binary tokens.","GDMaim - 正在将脚本导出为二进制 Tokens"
+"GDMaim - Exporting scripts as compressed binary tokens.","GDMaim - Exporting scripts as compressed binary tokens.","GDMaim - 正在将脚本导出为压缩二进制 Tokens"
+"GDMaim - Failed to locate GDBC! Cannot compile scripts to bytecode!","GDMaim - Failed to locate GDBC! Cannot compile scripts to bytecode!","GDMaim - 找不到 GDBC 库！无法将脚本编译为字节码！"
+"GDMaim - A source map has been saved to '%s'","GDMaim - A source map has been saved to '%s'","GDMaim - 源映射已保存至 '%s'"
+"[GDMaim] internal lib file/s cleaned","[GDMaim] internal lib file/s cleaned","[GDMaim] 内部库文件已清理"
+"[GDMaim] convertion error for: ","[GDMaim] convertion error for: ","[GDMaim] 转换错误："
+"[GDMaim] convertion error file: ","[GDMaim] convertion error file: ","[GDMaim] 转换错误文件："
+"[GDMaim] error on read file: ","[GDMaim] error on read file: ","[GDMaim] 读取文件时遇到错误："
+"[GDShedor] Export OK {0}","[GDShedor] Export OK {0}","[GDShedor] 导出成功 {0}"
+"[GDShedor] Export Error Code {0} : {1} ","[GDShedor] Export Error Code {0} : {1} ","[GDShedor] 导出错误代码 {0} : {1} "
+"Error, not valid value type!","Error, not valid value type!","错误：无效的值类型！"
+"Error, can`t find main node/s!","Error, can`t find main node/s!","错误：找不到主节点！"
+
