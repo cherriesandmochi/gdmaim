@@ -18,6 +18,16 @@ For the next details, we recommend that you first your check and identify where 
 * Part of the code or the entire file that you believe is causing the problem. (optional)
 * Generated sourcemap. (optional)
 
+## Add or fix a translation language
+You can add or modify a language for the plugin by editing the file located at the following path: `res://addons/gdmaim/ui/l10n/translation.csv`
+
+* If you add a new language, It must be the same language code used by the Godot editor, example: `en`, `zh_Hans`, `es`, `ru`, `pt`, `ja`
+
+* If for any reason you need to customize the language filter, we do it in `res://addons/gdmaim/plugin.gd:_is_current_language`.
+
+> Thanks to the initiative of the pr to #204 by @IsMukiy
+
+
 ## GDBC Library Troubleshooting
 The library was normally updated for Godot 4.5, but if you have problems with future versions or the library for your operating system is not available, you will need to compile it yourself from the following link.
 
