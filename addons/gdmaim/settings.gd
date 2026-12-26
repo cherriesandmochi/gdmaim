@@ -79,6 +79,7 @@ var _initialized : bool = false
 
 static var current : _Settings
 
+
 func _init(make_as_global : bool) -> void:
 	initialize_settings(make_as_global)
 	
@@ -92,49 +93,51 @@ func initialize_settings(make_as_global_settings : bool = false, force_load_conf
 	if _initialized and !force_load_config:
 		return
 	
-	set_category("obfuscator", "Obfuscation")
-	add_entry("obfuscation_enabled", "enabled", "Enable Obfuscation", "If false, skip obfuscation entirely, but still allow post-processing to take place.")
-	add_entry("obfuscate_export_vars", "export_vars", "Obfuscate Export Vars", "If true, obfuscate export variables.\nNote: Requires scenes and resources which modify custom export vars to be saved as '*.tscn' and '*.tres', respectively.")
-	#add_entry("obfuscate_signals", "signals", "Obfuscate Signals", "If true, obfuscate signals.")
-	add_entry("shuffle_top_level", "shuffle_top_level", "Shuffle Top-Level Declarations", "If true, shuffles all top-level declarations of variables, functions, signals, etc.")
-	add_entry("inline_constants", "inline_consts", "Inline Constants", "If true, replace constants with hardcoded values.\nNote: Only bool, int, float, Color, Vector(2/3/4)(i) and NodePath are supported.").disabled = true
-	add_entry("inline_enums", "inline_enums", "Inline Enums", "If true, replace enums with hardcoded values.").disabled = true
-	add_entry("preprocessor_prefix", "preprocessor_prefix", "Preprocessor Prefix", "Sets the prefix to use for preprocessor hints.")
+	set_translation_domain("addons/gdmaim")
 	
-	set_category("post_process", "Post Processing")
-	add_entry("strip_comments", "strip_comments", "Strip Comments", "If true, remove all comments.")
-	add_entry("strip_empty_lines", "strip_empty_lines", "Strip Empty Lines", "If true, remove all empty lines.")
-	add_entry("strip_extraneous_spacing", "strip_extraneous_spacing", "Strip Extraneous Spacing", "If true, remove all irrelevant spaces and tabs.")
-	add_entry("strip_editor_annotations", "strip_editor_annotations", "Strip Editor Annotations", "If true, remove all annotations used by the editor.")
-	add_entry("strip_static_typing", "strip_static_typing", "Strip Static Typing", "If true, remove all static typing like [int, String, Objects, CustomObjects, ...] take in mind this can remove the performance benefit with the static typing practice.")
-	add_entry("strip_sequential_newlines", "strip_sequential_newlines", "Strip Sequential New Lines","Strip New Lines Whenever Possible On Sequential Syntax")
-	add_entry("striped_static_typing_be_initialized", "striped_static_typing_be_initialized", "Initialize stripped typed variables", "(This action is complement of: Strip Static Typing)\nIf true, uninitalized typed variables that typed have been removed will be initialized; this will be useful for developers who frequently perform operations with these uninitialized typed variables, avoiding type definition errors.")
-	add_entry("strip_assert_statements", "strip_assert_statements", "Strip Assert Statements", "Strip all assert syntax (assert is used only for editor/debug)")
-	add_entry("strip_debug_statements", "strip_debug_statements", "Strip Debug Statements", "Strip all debug syntax defined by\n\nif OS.is_debug_build():\n\t[STRIP_CODE]")
+	set_category("obfuscator", tr("Obfuscation"))
+	add_entry("obfuscation_enabled", "enabled", tr("Enable Obfuscation"), tr("If false, skip obfuscation entirely, but still allow post-processing to take place."))
+	add_entry("obfuscate_export_vars", "export_vars", tr("Obfuscate Export Vars"), tr("If true, obfuscate export variables.\nNote: Requires scenes and resources which modify custom export vars to be saved as '*.tscn' and '*.tres', respectively."))
+	#add_entry("obfuscate_signals", "signals", tr("Obfuscate Signals"), tr("If true, obfuscate signals."))
+	add_entry("shuffle_top_level", "shuffle_top_level", tr("Shuffle Top-Level Declarations"), tr("If true, shuffles all top-level declarations of variables, functions, signals, etc."))
+	add_entry("inline_constants", "inline_consts", tr("Inline Constants"), tr("If true, replace constants with hardcoded values.\nNote: Only bool, int, float, Color, Vector(2/3/4)(i) and NodePath are supported.")).disabled = true
+	add_entry("inline_enums", "inline_enums", tr("Inline Enums"), tr("If true, replace enums with hardcoded values.")).disabled = true
+	add_entry("preprocessor_prefix", "preprocessor_prefix", tr("Preprocessor Prefix"), tr("Sets the prefix to use for preprocessor hints."))
 	
-	add_entry("regex_filter_enabled", "regex_filter_enabled", "Strip Lines Matching RegEx", "If true, any lines matching the regular expression will be removed from the obfuscated code.")
-	add_entry("regex_filter", "regex_filter", "", "Enter Regular Expression")
-	add_entry("feature_filters", "feature_filters", "Process Feature Filters", "If true, export template feature tags may be used to filter code.")
-	add_entry("export_mode", "export_mode", "Export Mode", "Sets the exported script format.\nText: easier debugging\nBinary: faster loading\nCompressed: smaller files").set_custom_type(Entry.CustomType.OPTIONS, ["Text", "Binary", "Compressed"])
+	set_category("post_process", tr("Post Processing"))
+	add_entry("strip_comments", "strip_comments", tr("Strip Comments"), tr("If true, remove all comments."))
+	add_entry("strip_empty_lines", "strip_empty_lines", tr("Strip Empty Lines"), tr("If true, remove all empty lines."))
+	add_entry("strip_extraneous_spacing", "strip_extraneous_spacing", tr("Strip Extraneous Spacing"), tr("If true, remove all irrelevant spaces and tabs."))
+	add_entry("strip_editor_annotations", "strip_editor_annotations", tr("Strip Editor Annotations"), tr("If true, remove all annotations used by the editor."))
+	add_entry("strip_static_typing", "strip_static_typing", tr("Strip Static Typing"), tr("If true, remove all static typing like [int, String, Objects, CustomObjects, ...] take in mind this can remove the performance benefit with the static typing practice."))
+	add_entry("strip_sequential_newlines", "strip_sequential_newlines", tr("Strip Sequential New Lines"), tr("Strip New Lines Whenever Possible On Sequential Syntax"))
+	add_entry("striped_static_typing_be_initialized", "striped_static_typing_be_initialized", tr("Initialize stripped typed variables"), tr("(This action is complement of: Strip Static Typing)\nIf true, uninitalized typed variables that typed have been removed will be initialized; this will be useful for developers who frequently perform operations with these uninitialized typed variables, avoiding type definition errors."))
+	add_entry("strip_assert_statements", "strip_assert_statements", tr("Strip Assert Statements"), tr("Strip all assert syntax (assert is used only for editor/debug)"))
+	add_entry("strip_debug_statements", "strip_debug_statements", tr("Strip Debug Statements"), tr("Strip all debug syntax defined by\n\nif OS.is_debug_build():\n\t[STRIP_CODE]"))
+
+	add_entry("regex_filter_enabled", "regex_filter_enabled", tr("Strip Lines Matching RegEx"), tr("If true, any lines matching the regular expression will be removed from the obfuscated code."))
+	add_entry("regex_filter", "regex_filter", "", tr("Enter Regular Expression"))
+	add_entry("feature_filters", "feature_filters", tr("Process Feature Filters"), tr("If true, export template feature tags may be used to filter code."))
+	add_entry("export_mode", "export_mode", tr("Export Mode"), tr("Sets the exported script format.\nText: easier debugging\nBinary: faster loading\nCompressed: smaller files")).set_custom_type(Entry.CustomType.OPTIONS, [tr("Text"), tr("Binary"), tr("Compressed")])
 	
-	set_category("id", "Name Generator")
-	add_entry("symbol_prefix", "prefix", "Prefix", "Sets the prefix to use for all generated names.")
-	add_entry("symbol_characters", "character_list", "Character List", "A list of characters which the obfuscator will pick from, when generating names.")
-	add_entry("symbol_target_length", "target_length", "Target Name Length", "Sets the name length, excluding prefix, which the obfuscator tries to target when generating names.")
-	add_entry("symbol_seed", "seed", "Seed", "Sets the seed to use to generate names. A seed will always generate the same name for a given symbol.\nNote: 'Use Dynamic Seed' overrides this setting.")
-	add_entry("symbol_dynamic_seed", "dynamic_seed", "Use Dynamic Seed", "If true, generate an unique seed on every export.\nNote: Overrides 'Seed'.\nNot recommended as it might negatively affect delta updates.")
+	set_category("id", tr("Name Generator"))
+	add_entry("symbol_prefix", "prefix", tr("Prefix"), tr("Sets the prefix to use for all generated names."))
+	add_entry("symbol_characters", "character_list", tr("Character List"), tr("A list of characters which the obfuscator will pick from, when generating names."))
+	add_entry("symbol_target_length", "target_length", tr("Target Name Length"), tr("Sets the name length, excluding prefix, which the obfuscator tries to target when generating names."))
+	add_entry("symbol_seed", "seed", tr("Seed"), tr("Sets the seed to use to generate names. A seed will always generate the same name for a given symbol.\nNote: 'Use Dynamic Seed' overrides this setting."))
+	add_entry("symbol_dynamic_seed", "dynamic_seed", tr("Use Dynamic Seed"), tr("If true, generate an unique seed on every export.\nNote: Overrides 'Seed'.\nNot recommended as it might negatively affect delta updates."))
 	
-	set_category("source_mapping", "Source Mapping")
-	add_entry("source_map_path", "filepath", "Output Path", "Source maps will get saved to this path upon export.")
-	add_entry("source_map_max_files", "max_files", "Max Files", "Sets the maximum amount of source map files allowed.")
-	add_entry("source_map_compress", "compress", "Compress", "If true, source maps will be compressed upon export.")
-	add_entry("source_map_inject_name", "inject_name", "Inject Name", "If true, upon export, injects a print statement of the associated source map's filename into the first enabled autoload. This does not affect your source code. Makes selecting the right source map very easy, when a player/user reports an error and shares their logfile.")
+	set_category("source_mapping", tr("Source Mapping"))
+	add_entry("source_map_path", "filepath", tr("Output Path"), tr("Source maps will get saved to this path upon export."))
+	add_entry("source_map_max_files", "max_files", tr("Max Files"), tr("Sets the maximum amount of source map files allowed."))
+	add_entry("source_map_compress", "compress", tr("Compress"), tr("If true, source maps will be compressed upon export."))
+	add_entry("source_map_inject_name", "inject_name", tr("Inject Name"), tr("If true, upon export, injects a print statement of the associated source map's filename into the first enabled autoload. This does not affect your source code. Makes selecting the right source map very easy, when a player/user reports an error and shares their logfile."))
 	
-	set_category("exclude_files_category", "Exclusion")
-	add_entry("_exclude_files", "multi_filepath", "Path", "Select files or folders to be excluded from obfuscation; excluded scripts will maintain compatibility with the other obfuscated scripts.").set_custom_type(Entry.CustomType.MULTI_FILE_PATH, "")
-	add_entry("exclude_resources", "resources", "Exclude Resources", "If true, resources like PackedScenes will be ignored during scanning.\nThis is useful if you typically have a lot of embedded resources in your resources and causing problems such as freezing.\n\n(WARNING) This could cause errors if you reference scripts within your packaged scenes, such as signals or exported variables. (Source of embedded scripts are the exception)\n\nRemember that this can be solved by following the best practices recommended in the official repository.")
-	add_entry("use_custom_token_ignore_file", "custom_tokens_enabled", "Custom Tokens File", "If true, any token defined by you in\n'{0}'\nwill be ignored".format([custom_token_ignore_file_path]))
-	add_entry("use_custom_token_as_regex", "custom_tokens_as_regex_enabled", "Custom Tokens as regex", "If true, any token defined by you in\n'{0}'\nwill be read as regex setence.\n\nRequire 'Custom Tokens File' Enabled".format([custom_token_ignore_file_path]))
+	set_category("exclude_files_category", tr("Exclusion"))
+	add_entry("_exclude_files", "multi_filepath", tr("Path"), tr("Select files or folders to be excluded from obfuscation; excluded scripts will maintain compatibility with the other obfuscated scripts.")).set_custom_type(Entry.CustomType.MULTI_FILE_PATH, "")
+	add_entry("exclude_resources", "resources", tr("Exclude Resources"), tr("If true, resources like PackedScenes will be ignored during scanning.\nThis is useful if you typically have a lot of embedded resources in your resources and causing problems such as freezing.\n\n(WARNING) This could cause errors if you reference scripts within your packaged scenes, such as signals or exported variables. (Source of embedded scripts are the exception)\n\nRemember that this can be solved by following the best practices recommended in the official repository."))
+	add_entry("use_custom_token_ignore_file", "custom_tokens_enabled", tr("Custom Tokens File"), tr("If true, any token defined by you in\n'{0}'\nwill be ignored").format([custom_token_ignore_file_path]))
+	add_entry("use_custom_token_as_regex", "custom_tokens_as_regex_enabled", tr("Custom Tokens as regex"), tr("If true, any token defined by you in\n'{0}'\nwill be read as regex setence.\n\nRequire 'Custom Tokens File' Enabled").format([custom_token_ignore_file_path]))
 	
 	#set_category("debug", "Debug")
 	#add_entry("debug_scripts", debug_scripts", "", "")

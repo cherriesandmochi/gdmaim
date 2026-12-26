@@ -12,6 +12,13 @@ func is_search_focused() -> bool:
 	return $VBoxContainer/Search.has_focus()
 
 
+func _ready() -> void:
+	set_translation_domain("addons/gdmaim")
+
+	$VBoxContainer/MatchCase.text = tr("Match Case")
+	$VBoxContainer/WholeWords.text = tr("Whole Words")
+
+
 func open() -> void:
 	if code_edit.get_selected_text():
 		$VBoxContainer/Search.text = code_edit.get_selected_text()
@@ -58,11 +65,11 @@ func _update_matches() -> void:
 	if !$VBoxContainer/Search.text:
 		$VBoxContainer/Matches.text = ""
 	elif !_search_results:
-		$VBoxContainer/Matches.text = "No match"
+		$VBoxContainer/Matches.text = tr("No match")
 		$VBoxContainer/Matches.modulate = Color.SALMON
 	else:
 		_cur_search_result = posmod(_cur_search_result, _search_results.size())
-		$VBoxContainer/Matches.text = str(_cur_search_result + 1) + " of " + str(_search_results.size()) + " matches"
+		$VBoxContainer/Matches.text = tr("%d of %d matches") % [_cur_search_result + 1,_search_results.size()]
 		code_edit.set_caret_line(_search_results[_cur_search_result].y)
 		code_edit.set_caret_column(_search_results[_cur_search_result].x)
 

@@ -83,6 +83,10 @@ func _ready() -> void:
 							lineedit.set_anchors_preset(Control.PRESET_HCENTER_WIDE)
 							lineedit.placeholder_text = entry.tooltip
 						register_setting(lineedit)
+	
+	set_translation_domain("addons/gdmaim")
+	
+	$ScrollContainer/VBoxContainer/ViewSourceMap.text = tr("View Source Maps")
 
 
 # Registers a new settings entry

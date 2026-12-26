@@ -16,6 +16,7 @@ const GODOT_CLASS_CACHE_PATH : String = "res://.godot/global_script_class_cache.
 const GODOT_EXTENSION_LIST_PATH : String = "res://.godot/extension_list.cfg"
 
 var settings : _Settings
+var translation_domain := TranslationServer.get_or_add_domain("addons/gdmaim")
 
 var _enabled : bool
 var _features : PackedStringArray
@@ -67,7 +68,7 @@ func _export_begin(features : PackedStringArray, is_debug : bool, path : String,
 	_exported_script_count = 0
 	
 	if !is_instance_valid(settings):
-		push_error("Not settings defined!\nObfuscation not executed for [{0}]".format([_export_path]))
+		push_error(translation_domain.translate("Not settings defined!\nObfuscation not executed for [{0}]").format([_export_path]))
 		return
 		
 	settings.initialize_settings(true)
@@ -85,10 +86,10 @@ func _export_begin(features : PackedStringArray, is_debug : bool, path : String,
 	if _convert_text_resources_to_binary:
 		#push_warning("GDMaim: The project setting 'editor/export/convert_text_resources_to_binary' being enabled might significantly affect the time it takes to export")
 		#_build_data_path(get_script().resource_path.get_base_dir() + "/cache")
-		push_warning("GDMaim: The project setting 'editor/export/convert_text_resources_to_binary' is enabled, but will be ignored during export.")
+		push_warning(translation_domain.translate("GDMaim: The project setting 'editor/export/convert_text_resources_to_binary' is enabled, but will be ignored during export."))
 	
 	if settings.symbol_seed == 0 and !settings.symbol_dynamic_seed:
-		push_warning("GDMaim - The ID generation seed is still set to the default value of 0. Please choose another one.")
+		push_warning(translation_domain.translate("GDMaim - The ID generation seed is still set to the default value of 0. Please choose another one."))
 	
 	var scripts : PackedStringArray = _get_files("res://", ".gd")
 	
@@ -124,7 +125,7 @@ func _export_begin(features : PackedStringArray, is_debug : bool, path : String,
 			_symbols.lock_symbol_name(autoload)
 			
 		if !_inject_autoload:
-			push_warning("GDMaim - No valid autoload found! GDMaim will not be able to print the source map filename to the console on the exported build.")
+			push_warning(translation_domain.translate("GDMaim - No valid autoload found! GDMaim will not be able to print the source map filename to the console on the exported build."))
 	
 	# Gather built-in variant and global symbols
 	var builtins : Script = preload("builtins.gd")
@@ -159,7 +160,7 @@ func _export_begin(features : PackedStringArray, is_debug : bool, path : String,
 					if rgx.is_valid():
 						settings.custom_token_regex_buffer.append(rgx)
 					else:
-						printerr("An invalid regex sentence of {0} in custom token file".format([smb]))
+						printerr(translation_domain.translate("An invalid regex sentence of {0} in custom token file").format([smb]))
 			else:			
 				for smb in packed:
 					smb = smb.strip_edges()
@@ -210,15 +211,15 @@ func _export_begin(features : PackedStringArray, is_debug : bool, path : String,
 	if settings.export_mode != settings.ExportMode.TEXT and ClassDB.class_exists("BytecodeCompiler"):
 		_compiler = ClassDB.instantiate("BytecodeCompiler")
 		if settings.export_mode == settings.ExportMode.BINARY:
-			print("GDMaim - Exporting scripts as binary tokens.")
+			print(translation_domain.translate("GDMaim - Exporting scripts as binary tokens."))
 			_compress_mode = _compiler.UNCOMPRESSED
 		else:
-			print("GDMaim - Exporting scripts as compressed binary tokens.")
+			print(translation_domain.translate("GDMaim - Exporting scripts as compressed binary tokens."))
 			_compress_mode = _compiler.COMPRESSED
 	else:
 		if settings.export_mode != settings.ExportMode.TEXT and !ClassDB.class_exists("BytecodeCompiler"):
-			printerr("GDMaim - Failed to locate GDBC! Cannot compile scripts to bytecode!")
-		print("GDMaim - Exporting scripts as plain text.")
+			printerr(translation_domain.translate("GDMaim - Failed to locate GDBC! Cannot compile scripts to bytecode!"))
+		print(translation_domain.translate("GDMaim - Exporting scripts as plain text."))
 	
 	# Remove gdbc from extension list
 	var extension_list_src := FileAccess.get_file_as_string(GODOT_EXTENSION_LIST_PATH)
@@ -250,7 +251,7 @@ func _export_end() -> void:
 		return
 	
 	if _exported_script_count == 0:
-		push_error('GDMaim - No scripts have been exported! Please set the export mode of scripts to "Text" in the current export template.')
+		push_error(translation_domain.translate("GDMaim - No scripts have been exported! Please set the export mode of scripts to 'Text' in the current export template."))
 		return
 	
 	_write_file_str(get_script().resource_path.get_base_dir() + "/.gitignore", "cache/\nsource_maps/\nbackup/")
@@ -305,9 +306,9 @@ func _export_end() -> void:
 			file.store_8(255)
 			file.store_buffer(data)
 		file.close()
-		print("GDMaim - A source map has been saved to '" + full_source_map_path + "'")
+		print(translation_domain.translate("GDMaim - A source map has been saved to '%s'") % [full_source_map_path])
 	else:
-		push_warning("GDMaim - Failed to write source map to '" + full_source_map_path + "'!")
+		push_warning(translation_domain.translate("GDMaim - Failed to write source map to '%s'!") % full_source_map_path)
 	
 	# Revert temporary changes made to Godot files
 	_godot_files.restore()
@@ -364,7 +365,7 @@ func _clean_libs(target_path : String) -> void:
 					msg += "\n\t{0}".format([target])
 			
 			if sweet_msg and !msg.is_empty():
-				print("[GDMaim] internal lib file/s cleaned",msg)
+				print(translation_domain.translate("[GDMaim] internal lib file/s cleaned") % [msg])
 
 
 func _export_file(path : String, type : String, features : PackedStringArray) -> void:
@@ -394,7 +395,7 @@ func _export_file(path : String, type : String, features : PackedStringArray) ->
 					add_file(path.trim_suffix(ext) + ext.trim_prefix("t"), bytes, true)
 					return
 					
-				printerr("[GDMaim] convertion error for: ", path)
+				printerr(translation_domain.translate("[GDMaim] convertion error for: "), path)
 			
 			add_file(path, data.to_utf8_buffer(), false)
 			
@@ -414,12 +415,12 @@ func _export_file(path : String, type : String, features : PackedStringArray) ->
 						add_file(path, bytes, false)
 						return
 						
-					printerr("[GDMaim] convertion error file: ", path)
+					printerr(translation_domain.translate("[GDMaim] convertion error file: "), path)
 					
 				add_file(path.trim_suffix(ext) + "t" + ext, data.to_utf8_buffer(), true)
 				return
 				
-			printerr("[GDMaim] error on read file: ", path)
+			printerr(translation_domain.translate("[GDMaim] error on read file: "), path)
 				
 	elif ext == "gd":
 		var code : String = _obfuscate_script(path)
@@ -697,10 +698,10 @@ func strip(path : String) -> String:
 					var err : Variant = instance.call(&"get_error")
 					if err is int:
 						if err == OK:
-							print("[GDShedor] Export OK {0}".format([path]))
+							print(translation_domain.translate("[GDShedor] Export OK {0}") % [path])
 						else:
 							out = ""
-							printerr("[GDShedor] Export Error Code {0} : {1} ".format([err, path]))
+							printerr(translation_domain.translate("[GDShedor] Export Error Code {0} : {1} ") % [err, path])
 					break
 	
 		elif _Settings.current.strip_comments:
