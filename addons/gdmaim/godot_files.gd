@@ -11,14 +11,15 @@ var _files : Dictionary
 
 static func check_backups() -> void:
 	if FileAccess.file_exists(BACKUP_PATH):
+		var translation_domain := TranslationServer.get_or_add_domain("addons/gdmaim")
 		var msg := ConfirmationDialog.new()
 		msg.size = Vector2i(400, 50)
 		msg.dialog_close_on_escape = false
-		msg.title = "GDMaim - Backup found!"
+		msg.title = translation_domain.translate("GDMaim - Backup found!")
 		msg.dialog_autowrap = true
-		msg.dialog_text = "A backup for godot configuration files has been found.\nThis usually means, that the editor crashed or otherwise exited before finishing export.\nDo you want to restore the backup now?"
-		msg.ok_button_text = "Restore"
-		msg.cancel_button_text = "Close editor"
+		msg.dialog_text = translation_domain.translate("A backup for godot configuration files has been found.\nThis usually means, that the editor crashed or otherwise exited before finishing export.\nDo you want to restore the backup now?")
+		msg.ok_button_text = translation_domain.translate("Restore")
+		msg.cancel_button_text = translation_domain.translate("Close editor")
 		EditorInterface.get_base_control().add_child(msg)
 		msg.popup_centered()
 		msg.confirmed.connect(func() -> void:

@@ -16,6 +16,7 @@ var _prev_preprocessor_hint : String
 var _prev_theme : Theme
 
 var _tool : EditorPlugin
+var _plugin = preload("../../plugin.gd")
 
 @onready var current_file : Label = $Panel/CurrentFile
 @onready var console : TextEdit = %Console
@@ -64,6 +65,22 @@ func _ready() -> void:
 	popup.set_item_text(0, "Search source code...    (%s)" % shortcut_text)
 	popup.set_item_text(1, "Search exported code...    (%s)" % shortcut_text)
 	popup.index_pressed.connect(_on_search_option_selected)
+	
+	set_translation_domain("addons/gdmaim")
+
+	self.title = tr("Source Map Viewer")
+	$FileDialog.title = tr("Open a File")
+	$Panel/HBoxContainer/OpenFile.text = tr("Open")
+	$Panel/HBoxContainer/MenuButton.text = tr("Search")
+	$Panel/HBoxContainer/MenuButton.get_popup().set_item_text(0, tr("Search source code...    (CTRL + F)"))
+	$Panel/HBoxContainer/MenuButton.get_popup().set_item_text(1, tr("Search exported code...    (CTRL + F)"))
+	$HSplitContainer/Control/FileFilter.placeholder_text = tr("Filter files")
+	$HSplitContainer/HSplitContainer/VSplitContainer/Code/Source/VSplitContainer/Header.text = tr("Source Code")
+	$HSplitContainer/HSplitContainer/VSplitContainer/Code/Exported/VSplitContainer/Header.text = tr("Exported Code")
+	$HSplitContainer/HSplitContainer/VSplitContainer/BottomDock.set_tab_title(0,tr("Console"))
+	$HSplitContainer/HSplitContainer/VSplitContainer/BottomDock.set_tab_title(1,tr("Search Results"))
+	$HSplitContainer/HSplitContainer/Symbols/SourceHeader.text = tr("Source Symbols")
+	$HSplitContainer/HSplitContainer/Symbols/ExportHeader.text = tr("Exported Symbols")
 
 
 func _process(delta: float) -> void:
@@ -98,7 +115,7 @@ func _input(event : InputEvent) -> void:
 func _load_source_map(path : String) -> void:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if !file:
-		push_error("GDMaim - Failed to open source map '", path, "'!")
+		push_error(tr("GDMaim - Failed to open source map '%s'!") % [path])
 		return
 	
 	var json_text : String
@@ -112,7 +129,7 @@ func _load_source_map(path : String) -> void:
 	
 	var source_map = JSON.parse_string(json_text)
 	if !source_map or not source_map is Dictionary:
-		push_error("GDMaim - Invalid source map '", path, "'!")
+		push_error(tr("GDMaim - Invalid source map '%s'!") % [path])
 		return
 	
 	_source_map = source_map

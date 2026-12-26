@@ -1,0 +1,206 @@
+keys,en,zh-CN
+"On","On","启用"
+"View Source Maps","View Source Maps","预览混淆映射"
+"Obfuscation","Obfuscation","混淆"
+"Enable Obfuscation","Enable Obfuscation","启用混淆"
+"If false, skip obfuscation entirely, but still allow post-processing to take place.","If false, skip obfuscation entirely, but still allow post-processing to take place.","如果禁用，则完全跳过混淆，但仍会进行后处理。"
+"Obfuscate Export Vars","Obfuscate Export Vars","混淆导出变量"
+"If true, obfuscate export variables.
+Note: Requires scenes and resources which modify custom export vars to be saved as '*.tscn' and '*.tres', respectively.","If true, obfuscate export variables.
+Note: Requires scenes and resources which modify custom export vars to be saved as '*.tscn' and '*.tres', respectively.","如果启用，将混淆导出变量。
+注意：如果要保存修改过的自定义导出变量，需要将场景和资源分别存为“.tscn”和“.tres”。"
+"Obfuscate Signals","Obfuscate Signals","混淆信号"
+"If true, obfuscate signals.","If true, obfuscate signals.","如果启用，将混淆信号。"
+"Shuffle Top-Level Declarations","Shuffle Top-Level Declarations","打乱顶层声明"
+"If true, shuffles all top-level declarations of variables, functions, signals, etc.","If true, shuffles all top-level declarations of variables, functions, signals, etc.","如果启用，将打乱顶层所有变量、函数、信号等的声明顺序。"
+"Inline Constants","Inline Constants","内联常量"
+"If true, replace constants with hardcoded values.
+Note: Only bool, int, float, Color, Vector(2/3/4)(i) and NodePath are supported.","If true, replace constants with hardcoded values.
+Note: Only bool, int, float, Color, Vector(2/3/4)(i) and NodePath are supported.","如果启用，将替换常量为一个硬编码的值。
+注意：仅支持 bool、int、float、Color、Vector(2/3/4)(i) 和 NodePath。"
+"Inline Enums","Inline Enums","内联枚举"
+"If true, replace enums with hardcoded values.","If true, replace enums with hardcoded values.","如果启用，将枚举替换为硬编码值。"
+"Preprocessor Prefix","Preprocessor Prefix","混淆前缀"
+"Sets the prefix to use for preprocessor hints.","Sets the prefix to use for preprocessor hints.","设置用于标记经过混淆处理的变量。"
+"Post Processing","Post Processing","后处理"
+"Strip Comments","Strip Comments","移除注释"
+"If true, remove all comments.","If true, remove all comments.","如果启用，将会移除所有注释。"
+"Strip Empty Lines","Strip Empty Lines","移除空白行"
+"If true, remove all empty lines.","If true, remove all empty lines.","如果启用，将会移除所有空白行。"
+"Strip Extraneous Spacing","Strip Extraneous Spacing","移除多余空格"
+"If true, remove all irrelevant spaces and tabs.","If true, remove all irrelevant spaces and tabs.","如果启用，将会移除所有多余的空格和制表符。"
+"Strip Editor Annotations","Strip Editor Annotations","移除编辑器注解"
+"If true, remove all annotations used by the editor.","If true, remove all annotations used by the editor.","如果启用，将会移除所有用于编辑器的注解。"
+"Strip Static Typing","Strip Static Typing","移除静态类型"
+"If true, remove all static typing like [int, String, Objects, CustomObjects, ...] take in mind this can remove the performance benefit with the static typing practice.","If true, remove all static typing like [int, String, Objects, CustomObjects, ...] take in mind this can remove the performance benefit with the static typing practice.","如果启用，将会移除所有静态类型限制（例如 int、String、Objects、CustomObjects……），但可能会消除静态类型带来的性能优势。"
+"Strip Sequential New Lines","Strip Sequential New Lines","移除连续换行"
+"Strip New Lines Whenever Possible On Sequential Syntax","Strip New Lines Whenever Possible On Sequential Syntax","在连续语法中尽可能地移除换行"
+"Initialize stripped typed variables","Initialize stripped typed variables","自动初始化无类型变量"
+"(This action is complement of: Strip Static Typing)
+If true, uninitalized typed variables that typed have been removed will be initialized; this will be useful for developers who frequently perform operations with these uninitialized typed variables, avoiding type definition errors.","(This action is complement of: Strip Static Typing)
+If true, uninitalized typed variables that typed have been removed will be initialized; this will be useful for developers who frequently perform operations with these uninitialized typed variables, avoiding type definition errors.","（这个选项是“移除静态类型”的相反操作）
+如果启用，将会自动为有类型且未初始化的变量初始化为一个值。这对经常操作未初始化变量的开发者们很有用，因为可以避免类型定义错误。"
+"Strip Assert Statements","Strip Assert Statements","移除断言语句"
+"Strip all assert syntax (assert is used only for editor/debug)","Strip all assert syntax (assert is used only for editor/debug)","移除所有断言语法（断言仅用于编辑器/调试）"
+"Strip Debug Statements","Strip Debug Statements","移除调试语句"
+"Strip all debug syntax defined by
+
+if OS.is_debug_build():
+	[STRIP_CODE]","Strip all debug syntax defined by
+
+if OS.is_debug_build():
+	[STRIP_CODE]","移除所有调试语法（由以下代码定义）
+
+if OS.is_debug_build():
+	[STRIP_CODE]"
+"Strip Lines Matching RegEx","Strip Lines Matching RegEx","移除匹配正则表达式的行"
+"If true, any lines matching the regular expression will be removed from the obfuscated code.","If true, any lines matching the regular expression will be removed from the obfuscated code.","如果启用，任何匹配表达式的行都会从混淆代码中移除。"
+"Enter Regular Expression","Enter Regular Expression","输入正则表达式"
+Process Feature Filters, Process Feature Filters, 处理特性筛选器
+"If true, export template feature tags may be used to filter code.","If true, export template feature tags may be used to filter code.","如果启用，导出模板中的特性将可能用于筛选代码。"
+"Export Mode","Export Mode","导出模式"
+"Sets the exported script format.
+Text: easier debugging
+Binary: faster loading
+Compressed: smaller files","Sets the exported script format.
+Text: easier debugging
+Binary: faster loading
+Compressed: smaller files","设置导出代码的格式。
+文本：易于调试
+二进制：加载较快
+压缩：文件较小"
+"Text","Text","文本"
+"Binary","Binary","二进制"
+"Compressed","Compressed","压缩"
+"Name Generator","Name Generator","混淆名称生成器"
+"Prefix","Prefix","前缀"
+"Sets the prefix to use for all generated names.","Sets the prefix to use for all generated names.","设置所有生成的混淆名称的前缀。"
+"Character List","Character List","字符列表"
+"A list of characters which the obfuscator will pick from, when generating names.","A list of characters which the obfuscator will pick from, when generating names.","混淆器生成混淆名称时可使用的字符。"
+"Target Name Length","Target Name Length","目标名称长度"
+"Sets the name length, excluding prefix, which the obfuscator tries to target when generating names.","Sets the name length, excluding prefix, which the obfuscator tries to target when generating names.","设置目标名称长度（不包括前缀），混淆器在生成混淆名称时会尝试使用该长度。"
+"Seed","Seed","种子"
+"Sets the seed to use to generate names. A seed will always generate the same name for a given symbol.
+Note: 'Use Dynamic Seed' overrides this setting.","Sets the seed to use to generate names. A seed will always generate the same name for a given symbol.
+Note: 'Use Dynamic Seed' overrides this setting.","设置用于生成随机名称的种子。同一个种子会为同一个符号生成一样的名字。
+注意：勾选“使用动态种子”将会覆盖此设置。"
+"Use Dynamic Seed","Use Dynamic Seed","使用动态种子"
+"If true, generate an unique seed on every export.
+Note: Overrides 'Seed'.
+Not recommended as it might negatively affect delta updates.","If true, generate an unique seed on every export.
+Note: Overrides 'Seed'.
+Not recommended as it might negatively affect delta updates.","如果启用，将会为每个导出单独生成一个种子。
+注意：这个选项将覆盖“种子”。
+并不推荐，这可能影响增量更新。"
+"Source Mapping","Source Mapping","源映射"
+"Output Path","Output Path","导出路径"
+"Source maps will get saved to this path upon export.","Source maps will get saved to this path upon export.","源映射将会在导出时存于此路径。"
+"Max Files","Max Files","最大文件数"
+"Sets the maximum amount of source map files allowed.","Sets the maximum amount of source map files allowed.","设置源映射文件的最大数量。"
+"Compress","Compress","压缩"
+"If true, source maps will be compressed upon export.","If true, source maps will be compressed upon export.","如果启用，将会在导出时压缩源映射。"
+"Inject Name","Inject Name","打印源映射名称"
+"If true, upon export, injects a print statement of the associated source map's filename into the first enabled autoload. This does not affect your source code. Makes selecting the right source map very easy, when a player/user reports an error and shares their logfile.","If true, upon export, injects a print statement of the associated source map's filename into the first enabled autoload. This does not affect your source code. Makes selecting the right source map very easy, when a player/user reports an error and shares their logfile.","如果启用，则在导出时会在第一个启用的自动加载中打印对应的源映射文件名。这不会影响你的源代码，但当玩家/用户报告错误并分享其日志文件时，你能更容易地选择正确的源映射。"
+"Exclusion","Exclusion","排除"
+"Path","Path","路径"
+"Select files or folders to be excluded from obfuscation; excluded scripts will maintain compatibility with the other obfuscated scripts.","Select files or folders to be excluded from obfuscation; excluded scripts will maintain compatibility with the other obfuscated scripts.","不进行混淆的文件/文件夹。被排除的脚本仍兼容其它已混淆的脚本。"
+"Paths separated by ;","Paths separated by ;","路径以“;”分割"
+"Paths must be separated by ';'
+
+Example:
+path/to/my_file_1;path/to/my_file_2;path/to;my_folder","Paths must be separated by ';'
+
+Example:
+path/to/my_file_1;path/to/my_file_2;path/to;my_folder","路径应以“;”分割
+
+例如：
+path/to/my_file_1;path/to/my_file_2;path/to;my_folder"
+"Add","Add","添加"
+"Start to search files/folders","Start to search files/folders","开始搜索文件/文件夹"
+"Exclude Resources","Exclude Resources","排除资源"
+"If true, resources like PackedScenes will be ignored during scanning.
+This is useful if you typically have a lot of embedded resources in your resources and causing problems such as freezing.
+
+(WARNING) This could cause errors if you reference scripts within your packaged scenes, such as signals or exported variables. (Source of embedded scripts are the exception)
+
+Remember that this can be solved by following the best practices recommended in the official repository.","If true, resources like PackedScenes will be ignored during scanning.
+This is useful if you typically have a lot of embedded resources in your resources and causing problems such as freezing.
+
+(WARNING) This could cause errors if you reference scripts within your packaged scenes, such as signals or exported variables. (Source of embedded scripts are the exception)
+
+Remember that this can be solved by following the best practices recommended in the official repository.","如果启用，资源（例如 PackedScenes）将会在扫描过程中被忽略。
+如果你的资源中通常包含大量内嵌资源，并且导致了诸如卡顿之类的问题，这会很有用。
+(警告) 如果你在打包的场景中引用脚本中的内容（例如信号或导出变量），这可能会导致错误。（嵌入式脚本的源代码除外）
+请记住，这可以通过遵循官方仓库推荐的最佳实践来解决。"
+"Custom Tokens File","Custom Tokens File","自定义Tokens文件"
+"If true, any token defined by you in
+'{0}'
+will be ignored","If true, any token defined by you in
+'{0}'
+will be ignored","如果启用，任何你在
+'{0}'
+定义的Token都将会被忽略"
+"Custom Tokens as regex","Custom Tokens as regex","将自定义Tokens作为正则表达式"
+"If true, any token defined by you in
+'{0}'
+will be read as regex setence.
+
+Require 'Custom Tokens File' Enabled","If true, any token defined by you in
+'{0}'
+will be read as regex setence.
+
+Require 'Custom Tokens File' Enabled","如果启用，你在
+'{0}'
+中定义的任何token都会被视为正则表达式。
+
+需要“自定义Tokens文件”为启用状态"
+"Source Map Viewer","Source Map Viewer","混淆映射预览"
+"Source Code","Source Code","源代码"
+"Exported Code","Exported Code","导出代码"
+"Source Symbols","Source Symbols","源符号"
+"Exported Symbols","Exported Symbols","导出符号"
+"Open","Open","打开"
+"Open a File","Open a File","打开文件"
+"Search","Search","搜索"
+"Search source code...    (CTRL + F)","Search source code...    (CTRL + F)","搜索源代码……    (CTRL + F)"
+"Search exported code...    (CTRL + F)","Search exported code...    (CTRL + F)","搜索导出代码……    (CTRL + F)"
+"Match Case","Match Case","匹配大小写"
+"Whole Words","Whole Words","全字匹配"
+"No match","No match","无匹配"
+"Filter files","Filter files","筛选文件"
+"Console","Console","控制台"
+"Search Results","Search Results","搜索结果"
+"%d of %d matches","%d of %d matches","第 %d/%d 项匹配"
+"GDMaim - Backup found!","GDMaim - Backup found!","GDMaim - 找到备份！"
+"A backup for godot configuration files has been found.
+This usually means, that the editor crashed or otherwise exited before finishing export.
+Do you want to restore the backup now?","A backup for godot configuration files has been found.
+This usually means, that the editor crashed or otherwise exited before finishing export.
+Do you want to restore the backup now?","已找到 Godot 配置文件的备份。
+这通常意味着编辑器在导出完成之前崩溃或以其他方式退出。
+你想现在恢复备份吗？"
+"Restore","Restore","恢复"
+"Close editor","Close editor","关闭编辑器"
+"GDMaim: The project setting 'editor/export/convert_text_resources_to_binary' is enabled, but will be ignored during export.","GDMaim: The project setting 'editor/export/convert_text_resources_to_binary' is enabled, but will be ignored during export.","GDMaim: 项目设置 'editor/export/convert_text_resources_to_binary' 已启用，但在导出时将被忽略。"
+"GDMaim - The ID generation seed is still set to the default value of 0. Please choose another one.","GDMaim - The ID generation seed is still set to the default value of 0. Please choose another one.","GDMaim - 混淆名称生成器的种子为默认值 0。请使用其他的种子。",
+"GDMaim - No valid autoload found! GDMaim will not be able to print the source map filename to the console on the exported build.","GDMaim - No valid autoload found! GDMaim will not be able to print the source map filename to the console on the exported build.","GDMaim - 未找到有效自动加载！GDMaim 将无法在导出构建中将打印源映射名称到控制台。"
+"GDMaim - Failed to write source map to '%s'!","GDMaim - Failed to write source map to '%s'!","GDMaim - 无法将源映射写入 '%s'！"
+"Not settings defined!\nObfuscation not executed for [{0}]","Not settings defined!\nObfuscation not executed for [{0}]","未定义设置！\n未执行 [{0}] 的混淆"
+"GDMaim - No scripts have been exported! Please set the export mode of scripts to 'Text' in the current export template.","GDMaim - No scripts have been exported! Please set the export mode of scripts to 'Text' in the current export template.","GDMaim - 没有导出的脚本！请在当前导出模板中将脚本的导出模式设置为“文本”。"
+"GDMaim - Failed to open source map '%s'!","GDMaim - Failed to open source map '%s'!","GDMaim - 无法打开源映射 '%s'！"
+"GDMaim - Invalid source map '%s'!","GDMaim - Invalid source map '%s'!","GDMaim - 无效的源映射 '%s'！"
+"An invalid regex sentence of {0} in custom token file","An invalid regex sentence of {0} in custom token file","自定义 Token 文件中存在无效的正则表达式：{0}"
+"GDMaim - Exporting scripts as plain text.","GDMaim - Exporting scripts as plain text.","GDMaim - 正在将脚本导出为文本"
+"GDMaim - Exporting scripts as binary tokens.","GDMaim - Exporting scripts as binary tokens.","GDMaim - 正在将脚本导出为二进制 Tokens"
+"GDMaim - Exporting scripts as compressed binary tokens.","GDMaim - Exporting scripts as compressed binary tokens.","GDMaim - 正在将脚本导出为压缩二进制 Tokens"
+"GDMaim - Failed to locate GDBC! Cannot compile scripts to bytecode!","GDMaim - Failed to locate GDBC! Cannot compile scripts to bytecode!","GDMaim - 找不到 GDBC 库！无法将脚本编译为字节码！"
+"GDMaim - A source map has been saved to '%s'","GDMaim - A source map has been saved to '%s'","GDMaim - 源映射已保存至 '%s'"
+"[GDMaim] internal lib file/s cleaned","[GDMaim] internal lib file/s cleaned","[GDMaim] 内部库文件已清理"
+"[GDMaim] convertion error for: ","[GDMaim] convertion error for: ","[GDMaim] 转换错误："
+"[GDMaim] convertion error file: ","[GDMaim] convertion error file: ","[GDMaim] 转换错误文件："
+"[GDMaim] error on read file: ","[GDMaim] error on read file: ","[GDMaim] 读取文件时遇到错误："
+"[GDShedor] Export OK {0}","[GDShedor] Export OK {0}","[GDShedor] 导出成功 {0}"
+"[GDShedor] Export Error Code {0} : {1} ","[GDShedor] Export Error Code {0} : {1} ","[GDShedor] 导出错误代码 {0} : {1} "
+"Error, not valid value type!","Error, not valid value type!","错误：无效的值类型！"
+"Error, can`t find main node/s!","Error, can`t find main node/s!","错误：找不到主节点！"
+

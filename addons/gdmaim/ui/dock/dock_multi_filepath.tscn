@@ -13,7 +13,7 @@ node_var = "files"
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-tooltip_text = "Paths must be separated by \";\"
+tooltip_text = "Paths must be separated by ';'
 
 Example:
 path/to/my_file_1;path/to/my_file_2;path/to;my_folder"
