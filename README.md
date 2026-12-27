@@ -633,7 +633,7 @@ GDMaim now supports translations, which you can add or modify in the following f
 >[!note]
 >This is a new feature, so the other languages ​​still need to be added.
 
-> *Remember to follow the language translation code supported by the editor, this practice is also mentioned in [CONTRIBUTING.md](https://github.com/cherriesandmochi/gdmaim/edit/main/CONTRIBUTING.md)*
+> *Remember to follow the language translation code supported by the editor, this practice is also mentioned in [CONTRIBUTING.md](https://github.com/cherriesandmochi/gdmaim/blob/main/CONTRIBUTING.md)*
 
 ## Related Post Topic [↑](#related-post-topic)
 > [!NOTE]
