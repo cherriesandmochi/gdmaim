@@ -8,15 +8,6 @@ A plugin for the [Godot Engine] which obfuscates all GDScripts when exporting a 
 [![Godot Engine 4.3](https://img.shields.io/badge/Godot_Engine-4.x-blue)](https://godotengine.org/)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE.md)
 
-## Related Post Topic
-> [!NOTE]
-> It may contain spelling errors and misunderstandings.
-* Video: [Introduction to GDMaim - 2026](https://youtu.be/EALLt06l5Bo)
-* Video: [GDMaim Best Settings for Debug / Release](https://youtu.be/DAJvBBrVNyA)
-* Video: [Fix Load / Save Resources using GDMaim - Godot](https://youtu.be/W9FD6h1VpFs) (In Runtime, for Exported projects - Issue [#157](https://github.com/cherriesandmochi/gdmaim/issues/157)) 
-* [GDMaim - 2026](https://ko-fi.com/post/GDMaim-A2A424RY4Y)
-
-
 ## Table of contents
 
 - [Why does this exist?](#why-does-this-exist)
@@ -36,6 +27,8 @@ A plugin for the [Godot Engine] which obfuscates all GDScripts when exporting a 
 - [Issues](#issues-)
 - [Troubleshooting](#troubleshooting-)
 - [Roadmap](#roadmap-)
+- [Translation](#translation-)
+- [Related Post Topic](#related-post-topic-)
 - [License](#license-)
 
 ## Why does this exist?
@@ -60,6 +53,7 @@ Source code(left), obfuscated code(right)
 
 <img src='docs/images/example1.png' width='800'>
 
+
 ## Installation [↑](#table-of-contents)
 
 > Note: Requires Godot 4.5+. GDMaim is updated based on the latest versions of the Godot Engine, older Godot Engine versions might require an older version of GDMaim, but keep in mind that bug fixes are always included in the most recent versions.
@@ -73,6 +67,7 @@ Source code(left), obfuscated code(right)
 To configure this plugin, open the GDMaim dock on the bottom left, right next to the file dock.
 
 <img src='docs/images/configuration_window.png' width='330'>
+
 
 ### Obfuscation
 
@@ -632,6 +627,21 @@ Huge file sizes are usually caused by embedded resources, some of which take up 
 	- [ ] Created resources
 	- [ ] Imported resources
 - [x] Converting text resources to binary: Requires obfuscation of binary files or a conversion tool.
+
+## Translation [↑](#translation)
+GDMaim now supports translations, which you can add or modify in the following file *`res://addons/gdmaim/ui/l10n/translation.csv`*
+>[!note]
+>This is a new feature, so the other languages ​​still need to be added.
+
+> *Remember to follow the language translation code supported by the editor, this practice is also mentioned in [CONTRIBUTING.md](https://github.com/cherriesandmochi/gdmaim/edit/main/CONTRIBUTING.md)*
+
+## Related Post Topic [↑](#related-post-topic)
+> [!NOTE]
+> It may contain spelling errors and misunderstandings.
+* Video: [Introduction to GDMaim - 2026](https://youtu.be/EALLt06l5Bo)
+* Video: [GDMaim Best Settings for Debug / Release](https://youtu.be/DAJvBBrVNyA)
+* Video: [Fix Load / Save Resources using GDMaim - Godot](https://youtu.be/W9FD6h1VpFs) (In Runtime, for Exported projects - Issue [#157](https://github.com/cherriesandmochi/gdmaim/issues/157)) 
+* [GDMaim - 2026](https://ko-fi.com/post/GDMaim-A2A424RY4Y)
 
 ## License [↑](#table-of-contents)
 
